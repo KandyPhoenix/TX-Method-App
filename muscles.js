@@ -116,6 +116,8 @@ const MM_NAME_RULES = [
   /* Specific names first: several of these contain a word a broader rule
      below would grab ("Leg Curl" is not a biceps curl, "Pallof Press" is
      not a shoulder press, "Rotational Throw" contains "row"). */
+  [/warrior 3/i,                                                     { p: ['glutes', 'hamstrings'], s: ['core'] }],
+  [/shiva/i,                                                         { p: ['glutes', 'quads'], s: ['core'] }],
   [/thruster|squat[- ]to[- ]press/i,                                  { p: ['quads', 'shoulders'], s: ['glutes', 'triceps'] }],
   [/rdl to row|deadlift to row/i,                                     { p: ['hamstrings', 'back'], s: ['glutes', 'biceps'] }],
   [/get[- ]?up\b/i,                                                  { p: ['shoulders', 'core'], s: ['glutes', 'obliques'] }],
@@ -457,6 +459,12 @@ const MM_ANATOMY = {
 
 /* First matching rule wins; p = the movers, s = the helpers. */
 const MM_SPECIFIC_RULES = [
+  /* yoga legs: each name holds a word a broader rule below would grab */
+  [/lunge heel lift/i,                                    { p: ['quad_vm', 'quad_vl', 'gastroc'], s: ['soleus', 'glute_max'] }],
+  [/hinge fold/i,                                         { p: ['quad_vl', 'quad_vm', 'glute_max', 'hams'], s: ['adductors', 'erectors'] }],
+  [/goddess/i,                                            { p: ['quad_vl', 'quad_vm', 'glute_max', 'adductors'], s: ['glute_med'] }],
+  [/warrior 3/i,                                          { p: ['glute_max', 'hams'], s: ['glute_med', 'erectors', 'tva'] }],
+  [/shiva/i,                                              { p: ['glute_max', 'quad_vm', 'quad_vl'], s: ['glute_med', 'hams', 'tva'] }],
   [/clam ?shell|fire hydrant|band walk|lateral.*walk|side[- ]?l(ying|eg).*(raise|lift)|hip (er|abduction)/i, { p: ['glute_med', 'glute_min'], s: ['glute_max'] }],
   [/single[- ]?leg (glute )?bridge/i,                     { p: ['glute_max', 'hams'], s: ['glute_med', 'tva'] }],
   [/glute bridge|hip thrust|bridge\b|donkey kick/i,       { p: ['glute_max'], s: ['hams', 'pf'] }],

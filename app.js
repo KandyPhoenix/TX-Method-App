@@ -1112,7 +1112,7 @@ function genPlaceholder() {
    warm-ups and cool-downs all arrive with their text written. */
 function genRegisterTips() {
   if (typeof GEN_EX === 'undefined') return;
-  GEN_EX.forEach(e => { if (e.body) FORM_TIPS['gen_' + e.id] = { title: e.name, body: e.body }; });
+  GEN_EX.forEach(e => { if (e.body) FORM_TIPS['gen_' + e.id] = { title: e.name, body: e.body, link: e.link }; });
   [['gw_', GEN_WARMUP], ['gc_', GEN_COOLDOWN]].forEach(([p, db]) => {
     Object.keys(db).forEach(gk => db[gk].forEach(w => {
       if (w.body) FORM_TIPS[p + slugKey(w.name)] = { title: w.name, body: w.body };
@@ -1158,11 +1158,17 @@ function genRegisterTips() {
    thrust; chest and overhead press; row, kneeling pulldown, band-assisted
    pull-up; split squat; dead bug and woodchop. They pass the same kit
    filter (bands, plus the pull-up bar where anchored).
+
+   Yoga legs (2026-12-14): six bodyweight moves from Esther Marie Yoga's
+   leg routine (EM_MOVES in plans-data.js), two under Squat and four under
+   Single leg. They give those two patterns real choices on a no-equipment
+   day, where Squat used to be the wall sit every time.
    ===================================================================== */
 const PAT_PATTERNS = [
   { id: 'squat',  name: 'Squat',      icon: '🦵', hits: 'hamstrings, quads and glutes', sets: 3, reps: 6,
     pool: ['x-back-squat', 'box-squat', 'goblet-squat', 'tempo-goblet-squat', 'kb-sumo-squat', 'wall-sit',
-           'lb-front-squat'] },
+           'lb-front-squat',
+           'em-wide-squat-fold', 'em-goddess-lunge'] },
   { id: 'bend',   name: 'Bend',       icon: '🍑', hits: 'hamstrings and glutes', sets: 3, reps: 10,
     pool: ['deadlift', 'sumo-deadlift', 'romanian-deadlift', 'db-rdl', 'good-mornings', 'kb-swing',
            'hip-thrust', 'banded-hip-thrust', 'glute-bridge', 'frog-pumps',
@@ -1179,7 +1185,8 @@ const PAT_PATTERNS = [
   { id: 'single', name: 'Single leg', icon: '🦿', hits: 'hamstrings, quads and glutes', sets: 3, reps: 8,
     pool: ['x-reverse-lunge', 'step-ups', 'glute-step-downs', 'split-squat', 'barbell-lunge',
            'single-leg-rdl', 'single-leg-hip-thrust',
-           'lb-split-squat'] },
+           'lb-split-squat',
+           'em-heel-lift-lunge', 'em-lunge-lean', 'em-warrior3-taps', 'em-shiva-squat'] },
   { id: 'core',   name: 'Core',       icon: '🧘', hits: 'abs and obliques', sets: 3, fail: true,
     pool: ['dead-bug', 'farmer-carry', 'plank', 'hollow-body-hold', 'bird-dog', 'pallof-press',
            'side-plank-dips', 'plank-shoulder-tap', 'russian-twist', 'bicycle-crunches', 'scissors',
@@ -1250,9 +1257,9 @@ const PAT_GUIDE = (function () {
       { title: 'The six patterns', icon: '🧩', tone: 'cycle', items: patternItems },
       { title: 'Watch for', icon: '⚠️', tone: 'warn', items: [
         { title: 'Your knees: choose the squat and single-leg picks yourself',
-          body: 'The knee setting in Setup only swaps the barbell back squat here. It does not swap goblet squats, step-ups, lunges or split squats when the generator picks them. On a sore-knee day, choose from the lists: box squat, wall sit or the long-band front squat (to a knee-height box) for squat; glute step-downs, single-leg Romanian deadlift or single-leg hip thrust for single leg.' },
+          body: 'The knee setting in Setup only swaps the barbell back squat and the Shiva squat here. It does not swap goblet squats, step-ups, lunges or split squats when the generator picks them. On a sore-knee day, choose from the lists: box squat, wall sit or the long-band front squat (to a knee-height box) for squat; glute step-downs, single-leg Romanian deadlift or single-leg hip thrust for single leg. The high-lunge and goddess-squat picks bend the knee too; their How-tos each carry a KNEE HURTING line.' },
         { title: 'Some picks are hard ones',
-          body: 'Archer push-ups, tempo pull-ups, hanging leg raises and the barbell lifts can come up on Medium. Set the difficulty to Easy, or pick something else from the list, if a pick is beyond today.' }
+          body: 'Archer push-ups, tempo pull-ups, hanging leg raises, the Shiva squat and the barbell lifts can come up on Medium. Set the difficulty to Easy, or pick something else from the list, if a pick is beyond today.' }
       ] },
       { title: 'The honest bits', icon: '📌', tone: 'fuel', items: [
         { title: 'Push and pull numbers are this app’s',
@@ -1335,6 +1342,11 @@ function patEx(p, e) {
   } else if (p.fail) {
     out.reps = e.reps != null ? e.reps : 10;
     out.scheme = 'until you cannot do another clean rep' + tag;
+  } else if (e.patReps) {
+    /* one "rep" is itself several taps and a hold, so the pattern's count
+       would triple the work */
+    out.reps = e.patReps;
+    out.scheme = e.patScheme + tag;
   } else {
     out.reps = p.reps;
     out.scheme = (maxed ? 'up to ' + p.reps + ', as many clean reps as you have' : p.reps + (e.side ? ' each side' : ' reps')) + tag;
@@ -1696,7 +1708,8 @@ const KNEE_AVOID = [
   'sims_back_squat', 'wu_heel_elevated_squat', 'wu_sissy_squat',
   'syn_walking_lunges', 'wu_step_up', 'wu_weighted_step_up_glute',
   'sims_squat_jump', 'sims_box_jump',
-  'pw_jump', 'pw_goblet_squat', 'pw_fast_step_up'   /* Strength & Speed 45+ */
+  'pw_jump', 'pw_goblet_squat', 'pw_fast_step_up',   /* Strength & Speed 45+ */
+  'em_shiva_squat', 'gen_em-shiva-squat'             /* single-leg squat, yoga legs */
 ];
 
 /* the cautions currently switched on, as a stable cache key ('' when none) */
@@ -5263,6 +5276,11 @@ const FORM_CIRCUITS = {
   'gen_amrap-circuit': [['Dumbbell deadlifts','circ_db_deadlift'],['Push-ups','pushups'],['Dumbbell rows','gen_db-row'],['Goblet squats','gobletsquat'],['Sit-ups','circ_situps']],
   'gen_tabata-finisher': [['Mountain climbers','mtnclimb'],['Burpees (step out, no jump)','burpees'],['Plank jacks','plankjack'],['High knees','highknees']]
 };
+/* A movement learned from a post rather than a YouTube clip links to the
+   post, since there is nothing to embed. */
+function tipLinkHTML(info, cls) {
+  return info && info.link ? `<a class="${cls || 'tip-demo'}" href="${info.link}" target="_blank" rel="noopener">▶ Watch it in the original post ↗</a>` : '';
+}
 function showFormTip(key, fromCircuit) {
   const info = FORM_TIPS[key]; if (!info) return;
   let pop = document.getElementById('infoPop');
@@ -5311,6 +5329,7 @@ function showFormTip(key, fromCircuit) {
        <div class="tip-circuit-sub">Tap a move for its How-to and video.</div>
        ${FORM_CIRCUITS[key].filter(m => FORM_TIPS[m[1]]).map(m => `<button class="tip-circuit-move" data-tipjump="${m[1]}">${m[0]}${videoFor(m[1]) ? ' <span class="tip-circuit-vid">▶ video</span>' : ''}</button>`).join('')}</div>` : ''}
     ${swap ? `<div class="tip-swap"><b>No barbell today?</b> ${swap}</div>` : ''}
+    ${tipLinkHTML(info)}
     <a class="tip-demo" href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener">🎬 Find a demo</a>`;
   pop.classList.add('visible');
 
@@ -8907,7 +8926,7 @@ function libraryHTML() {
       ${whyHTML(e.key, e.title)}
       <div class="lib-body">${e.body ? glossLink(e.body) : 'No how-to written for this one yet.'}</div>
       ${vid ? `<div class="tip-video rail-video"><iframe src="https://www.youtube-nocookie.com/embed/${vid}?rel=0" title="${e.title} demo" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
-            : `<a class="rail-vid-search" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.title + ' exercise how to')}" target="_blank" rel="noopener">Find a demo on YouTube \u2197</a>`}
+            : tipLinkHTML(FORM_TIPS[e.key], 'rail-vid-search') + `<a class="rail-vid-search" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.title + ' exercise how to')}" target="_blank" rel="noopener">Find a demo on YouTube \u2197</a>`}
     </details>`;
   }).join('');
   const more = hits.length > 120 ? `<div class="tiny muted center" style="margin-top:10px">Showing 120 of ${hits.length} \u2014 keep typing to narrow it.</div>` : '';
@@ -9048,7 +9067,7 @@ function railExtrasHTML() {
              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
              allowfullscreen loading="lazy"></iframe>
          </div>`
-        : `<a class="rail-vid-search" href="https://www.youtube.com/results?search_query=${q}"
+        : tipLinkHTML(tip, 'rail-vid-search') + `<a class="rail-vid-search" href="https://www.youtube.com/results?search_query=${q}"
               target="_blank" rel="noopener">Find a demo on YouTube ↗</a>`}
       <div class="rail-tip-body">${tip.body}</div>
     </div>`;
@@ -10426,11 +10445,11 @@ const WHY_PATTERNS = [
   ['getup', /get-?up/i],
   ['agility', /carioca|shuffle|step drills|agility/i],
   ['cardio', /jump.?rope|jumprope|skip rope|jumping jack|high knees|butt kicks|cycling/i],
-  ['single', /lunge|split.?squat|bulgarian|step.?up|step.?down|b.?stance|single.?leg (squat|deadlift|rdl)|skater squat|pistol|cossack|lateral squat/i],
+  ['single', /lunge|split.?squat|bulgarian|step.?up|step.?down|b.?stance|single.?leg (squat|deadlift|rdl)|shiva|skater squat|pistol|cossack|lateral squat/i],
   ['bridge', /band.?walk|monster walk|lateral.*walk|side.?steps?|clam|bridge|hip thrust|abduct|adduct|glute kickback|donkey kick|fire hydrant|frog pump|hip extension|hip pulses/i],
   ['core', /pallof|plank|dead.?bug|bird.?dog|hollow|crunch|sit.?up|situp|leg raise|twist|v.?up|mountain|roll.?up|rolling like|hundred|teaser|the saw|swan|scissors|side kicks|toe taps|heel slides|fallouts|tva|leg slides|the knack|\babs?\b|core|woodchop|anti.?rot|bear|crab|stir the pot|windmill/i],
   ['pelvic', /kegel|pelvic|pf_|flick|360.?breath/i],
-  ['balance', /balance|single.?leg stance|stork|tandem|tightrope|eyes.?closed|wobble/i],
+  ['balance', /balance|warrior.?3|single.?leg stance|stork|tandem|tightrope|eyes.?closed|wobble/i],
   ['power', /jump|slam|throw|explosive|pogo|bound|sprint|skater|fast|speed|power|plyo|\bhops?\b|med.?ball|burpee|high pull/i],
   ['cardio', /zone.?2|4.?x.?4|n44_|interval|treadmill|\bbike\b|\bride\b|\bwalk|jog|rower|elliptical|stair|\bspin\b|wucardio|brisk/i],
   ['carry', /carry|farmer|suitcase|waiter|front.?rack|goblet hold/i],

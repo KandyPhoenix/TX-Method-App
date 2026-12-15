@@ -8772,3 +8772,115 @@ var LB_MOVES = (function () {
     .replace("Twelve strength sessions, twenty mobility sessions, thirteen cardio sessions and eight mix sessions, all built from programs already in the app.",
              "Fourteen strength sessions, twenty-one mobility sessions, fourteen cardio sessions and nine mix sessions, built from programs already in the app plus the app's own additions, including a long-band session in every library.");
 })();
+
+/* =====================================================================
+   YOGA LEGS (Kandy, 2026-12-14)
+
+   Six bodyweight leg moves from Esther Marie Yoga's Instagram carousel
+   "Your legs don't need an hour. They need 10 minutes | 6 moves"
+   (@esthermarieyoga, instagram.com/p/DgpUHxBjbuE, one move per slide).
+
+   Theirs: the six moves and their names, the order, 6-10 reps of each
+   (per side where it applies), slow over fast, control over depth.
+   NOT theirs: the How-to wording below, written from watching the clips;
+   the easier / harder / knee lines; the warm-up, the step-downs and the
+   close in the session. Slide 5 says "toe taps x3 into hold x3" without
+   saying three of what, so the three slow breaths here is this app's
+   reading, and 3 rounds a side stands in for 6-10 reps because one round
+   is already three taps and a hold.
+
+   Same shape as LONG BANDS: each How-to is written once, registered under
+   its em_ key for the program sessions, and pushed into GEN_EX for the
+   Random Generator and the 6-Pattern Generator (see PAT_PATTERNS). `link`
+   opens the slide itself; there is no YouTube clip to embed.
+   ===================================================================== */
+var EM_MOVES = (function () {
+  var POST = "https://www.instagram.com/p/DgpUHxBjbuE/?img_index=";
+  var SLOW = " Slow and controlled beats deep or fast; breathe the whole time.";
+  var SRC = " FROM: Esther Marie Yoga's 10-minute leg routine (Instagram).";
+  return [
+    { key: "em_heel_lift_lunge", name: "High Lunge Heel Lifts", link: POST + 1,
+      gen: { cat: "legs", kind: "creative", diff: "medium", sets: 2, scheme: "6-10 each side", reps: 6, side: true, mins: 4, muscles: ["quads", "calves", "glutes"], equip: [] },
+      body: "PLAIN ENGLISH: Hold a long lunge and lift the FRONT heel up and down. The thighs hold you still while the front calf and foot do the moving, so it is strength and balance at once. HOW: From standing, step one foot straight back into a long stance, back heel lifted, back leg long. Bend the front knee until it sits over the ankle. Torso tall, arms reaching forward at shoulder height. Without rising out of the lunge, lift the front heel so you are on the ball of the front foot, pause, then lower it slowly. Finish the reps, then switch legs. Cues: Hips stay at one height, only the heel moves; Weight over the big toe and second toe; Front knee points the same way as the toes; Back leg stays strong. EASIER: a hand on a wall or counter, or a shorter stance. KNEE HURTING: stand taller in the lunge so the front knee bends less, or keep the front heel down and just hold." + SLOW + SRC },
+    { key: "em_lunge_lean", name: "High Lunge Lean Forward", link: POST + 2,
+      gen: { cat: "legs", kind: "creative", diff: "medium", sets: 2, scheme: "6-10 each side", reps: 6, side: true, mins: 4, muscles: ["glutes", "quads", "hamstrings"], equip: [] },
+      body: "PLAIN ENGLISH: From a tall split stance, sink into the front leg as you tip the chest forward over the thigh, then push back up to tall. A lunge and a hip hinge in one, so the front glute works hard. HOW: Step one foot back into a long stance, back heel lifted. Start tall with the front leg nearly straight and the arms reaching forward. Bend the front knee and lean the torso forward from the hips over the front thigh, sweeping the arms back beside the hips. Push through the whole front foot to come back up, arms forward again. Finish the reps, then switch legs. Cues: Lean from the hips with a long back, do not round; Front heel stays down; Front knee points the same way as the toes; The front leg does the pushing, not the back foot. EASIER: a smaller bend, or fingertips on a chair. KNEE HURTING: bend the knee less and lean more, which moves the work to the hip." + SLOW + SRC },
+    { key: "em_wide_squat_fold", name: "Wide Squat + Hinge Fold", link: POST + 3,
+      gen: { cat: "legs", kind: "creative", diff: "easy", sets: 2, scheme: "6-10", reps: 6, mins: 4, muscles: ["quads", "glutes", "hamstrings"], equip: [] },
+      body: "PLAIN ENGLISH: One squat, then one forward hinge, with your hands at your head the whole time. The squat works the thighs and glutes, the hinge works the hamstrings and back. HOW: Stand with your feet wider than your hips, hands lightly behind your head, elbows wide. Sit down and back into a squat with the chest lifted. Stand up. Now soften the knees, push the hips straight back and tip the torso forward with a long flat back until you feel the hamstrings. Drive the hips forward to stand tall. That is one rep. Cues: Two separate moves, squat then hinge; Knees point the same way as the toes; Back stays long in the hinge, so stop when it wants to round; Do not pull on your neck. EASIER: hands on the hips. HARDER: hold one dumbbell at your chest. KNEE HURTING: squat only to a chair, or skip the squat and do the hinge." + SLOW + SRC },
+    { key: "em_goddess_lunge", name: "Goddess Squat to Lunge (Alternating)", link: POST + 4,
+      gen: { cat: "legs", kind: "creative", diff: "medium", sets: 2, scheme: "6-10 each side, alternating", reps: 6, side: true, mins: 4, muscles: ["quads", "glutes", "hips"], equip: [] },
+      body: "PLAIN ENGLISH: A wide, toes-out squat that turns into a lunge on one side, comes back through the middle, and turns to the other. It works the legs through side-to-side and turning positions that ordinary squats miss. HOW: Step the feet wide, toes turned out, hands together at your chest. Bend the knees and sit straight down into the wide squat. Rise a little and turn to one side, pivoting on both feet so the hips, knees and toes all face that way and the back heel lifts; bend into the lunge. Turn back to the middle and sink into the wide squat, then turn to the other side. Cues: Come up a little BEFORE you turn, so the feet can pivot; Turn the foot and the knee together, never the knee over a planted foot; Knees press out toward the little toes in the squat; Chest stays lifted. EASIER: a higher squat and a shorter lunge. KNEE HURTING: leave out the turn and do the wide squat only, as shallow as is comfortable." + SLOW + SRC },
+    { key: "em_warrior3_taps", name: "Warrior 3 Taps + Hold", link: POST + 5,
+      gen: { cat: "legs", kind: "creative", diff: "medium", sets: 2, scheme: "3 rounds each side · 1 round = 3 taps, then hold 3 slow breaths", reps: 3, side: true, mins: 4, muscles: ["glutes", "hamstrings", "core"], equip: [] },
+      patReps: 2, patScheme: "2 rounds each side · 1 round = 3 taps, then hold 3 slow breaths",
+      body: "PLAIN ENGLISH: Balancing on one leg, tipped forward, tapping the back toes to the floor three times and then holding the back leg up. It trains the standing hip, the hamstrings and your balance. HOW: Stand on one leg with that knee soft, hands together at your chest. Tip forward from the hip as the other leg reaches straight back. Bend the standing knee a little and tap the back toes lightly on the floor, then lift the leg back up. Do 3 taps. On the third lift, hold: back leg long, torso tipped forward, arms reaching back beside you, for 3 slow breaths. That is one round. Do 3 rounds, then switch legs. Cues: Hips stay level, both hip bones face the floor; Standing knee soft, not locked; Eyes on one spot on the floor; The tap is a touch, not a rest. EASIER: fingertips on a wall or chair back, or a lower back leg. KNEE HURTING: keep the standing knee almost straight and still, and lift the back leg from the glute." + SLOW + SRC },
+    { key: "em_shiva_squat", name: "Knee Drive to Shiva Squat", link: POST + 6,
+      gen: { cat: "legs", kind: "creative", diff: "hard", sets: 2, scheme: "6-10 each side", reps: 6, side: true, mins: 4, muscles: ["glutes", "quads", "core"], equip: [] },
+      body: "PLAIN ENGLISH: Stand on one leg with the other knee lifted, then sweep that leg behind you and sit down into a single-leg squat. The hardest of the six: single-leg strength and balance together. HOW: Stand tall on one leg, other knee lifted in front to about hip height, hands at your chest. Sweep the lifted leg back behind you, knee bent, as you push the hips back and bend the standing knee. Lean the chest forward over the standing thigh and let the arms sweep back. Press through the whole standing foot to stand up and drive the knee forward again. Finish the reps, then switch legs. Cues: Hips go back first, then down; Standing knee points the same way as the toes, not inward; Back foot hovers; Go only as low as you can stand up from without wobbling. EASIER: a hand on a counter, a quarter-depth squat, or tap the back toes down. KNEE HURTING: skip this one and do Controlled Glute Step Downs." + SLOW + SRC }
+  ];
+})();
+
+(function () {
+  EM_MOVES.forEach(function (m) { SYN_TIPS[m.key] = { title: m.name, body: m.body, link: m.link }; });
+  if (typeof GEN_EX === "undefined") return;
+  EM_MOVES.forEach(function (m) {
+    var g = m.gen, rec = {
+      id: m.key.replace(/_/g, "-"), name: m.name, equip: g.equip.slice(), muscles: g.muscles.slice(),
+      kind: g.kind, cat: g.cat, diff: g.diff, sets: g.sets, scheme: g.scheme, mins: g.mins,
+      body: m.body, link: m.link, reps: g.reps
+    };
+    if (g.side) rec.side = true;
+    if (m.patReps) { rec.patReps = m.patReps; rec.patScheme = m.patScheme; }
+    if (!GEN_EX.some(function (e) { return e.id === rec.id; })) GEN_EX.push(rec);
+  });
+})();
+
+/* One session, in both libraries it suits: Full Variety Week's Mobility
+   (where the yoga flows live) and Glute & Balance Month's Balance. Same key
+   in both, so done in one counts as done in the other. Pushed on, with the
+   pre-rolled months left as they were, because changing a shipped day
+   resets its ticks. The glute step-down is this app's standing rule for
+   every workout, not part of the post. */
+(function () {
+  function ex(key, name, o) { return Object.assign({ key: key, name: name, needs: "bodyweight" }, o || {}); }
+  var s = { key: "yoga_legs", title: "Yoga Legs · Strength & Balance", mins: "~20",
+    focus: "Esther Marie Yoga's six-move, 10-minute leg routine: lunges, squats and single-leg balance, slow and bodyweight only, with a short warm-up before it and glute step-downs after",
+    exercises: [
+      ex("wuleg", "Leg Swings", { sets: 1, reps: 10, side: true, scheme: "warm-up · 10 per side, front-to-back, hold something" }),
+      ex("anklerock", "Knee-to-Wall Ankle Rocks", { sets: 1, reps: 10, side: true, scheme: "warm-up · 10 per side · heel stays down" }),
+      ex("em_heel_lift_lunge", "High Lunge Heel Lifts", { sets: 1, reps: 8, side: true, scheme: "6-10 per side · Quads/Calves · lift the FRONT heel, hips stay at one height · KNEE HURTING: stand taller in the lunge" }),
+      ex("em_lunge_lean", "High Lunge Lean Forward", { sets: 1, reps: 8, side: true, scheme: "6-10 per side · Glutes/Quads · lean from the hips, long back · KNEE HURTING: bend the knee less, lean more" }),
+      ex("em_wide_squat_fold", "Wide Squat + Hinge Fold", { sets: 1, reps: 8, scheme: "6-10 · Quads/Glutes/Hamstrings · one squat, then one flat-back hinge = 1 rep · KNEE HURTING: squat to a chair" }),
+      ex("em_goddess_lunge", "Goddess Squat to Lunge (Alternating)", { sets: 1, reps: 8, side: true, scheme: "6-10 per side · Quads/Glutes/Hips · rise a little, then pivot both feet · KNEE HURTING: wide squat only, no turn" }),
+      ex("em_warrior3_taps", "Warrior 3 Taps + Hold", { sets: 1, reps: 3, side: true, scheme: "3 rounds per side · Glutes/Hamstrings · 3 toe taps, then hold 3 slow breaths = 1 round · near a wall" }),
+      ex("em_shiva_squat", "Knee Drive to Shiva Squat", { sets: 1, reps: 6, side: true, scheme: "6-10 per side · Glutes/Quads · hips back first, only as low as you control · KNEE HURTING: skip it, the step-downs cover you" }),
+      ex("syn_controlled_glute_step_down", "Controlled Glute Step Down", { sets: 2, reps: 8, side: true, scheme: "8-10 per side · Glutes/Quads · low step, lower the free heel in 3s, knee tracks over the toes" }),
+      ex("syn_child_s_pose_wide_knee", "Child's Pose (Wide Knee)", { sets: 1, sec: 60, scheme: "60s · Back/Hips · slow breaths" })
+    ] };
+  var card = { kicker: "Today", title: "Slow, not deep",
+    body: "Six bodyweight leg moves, 6-10 slow reps each, one time through: about ten minutes, plus the warm-up and step-downs. Stay near a wall for the last two. If you have time and the form is still good, go round the six again." };
+
+  var VW = VW_PLAN, GB = GB_PLAN;
+  if (!VW.sessions.mobility.some(function (x) { return x.key === s.key; })) VW.sessions.mobility.push(s);
+  if (!GB.sessions.balance.some(function (x) { return x.key === s.key; })) GB.sessions.balance.push(s);
+  VW.guide.days["Mobility · " + s.title] = card;
+  GB.guide.days["Balance · " + s.title] = card;
+
+  /* keep both guides' counts and lists true */
+  var vm = VW.guide.groups[0].items[1];
+  vm.title = "Mobility (" + VW.sessions.mobility.length + ")";
+  vm.body = vm.body.replace("Long-Band Stretch & Shoulders.", "Long-Band Stretch & Shoulders, Yoga Legs · Strength & Balance.");
+  var vs = VW.guide.groups[1].items[1];
+  vs.body = vs.body.replace(/\.$/, "; Yoga Legs is Esther Marie Yoga's 10-minute leg routine (Instagram).");
+  VW.guide.blurb = VW.guide.blurb.replace("twenty-one mobility sessions", "twenty-two mobility sessions");
+
+  var gb = GB.guide.groups[0].items[3];
+  gb.title = gb.title.replace("library of nine", "library of ten");
+  gb.body = gb.body.replace("and the 15-minute Hips & Pelvis Snack.", "the 15-minute Hips & Pelvis Snack, and Yoga Legs · Strength & Balance (Esther Marie Yoga).");
+  var gs = GB.guide.groups[1].items[2];
+  gs.body = gs.body.replace(/\.$/, "; Yoga Legs from Esther Marie Yoga's 10-minute leg routine (Instagram).");
+  var credit = " Yoga Legs: the six moves, their order and the 6-10 reps are from Esther Marie Yoga (@esthermarieyoga), instagram.com/p/DgpUHxBjbuE, viewed 2026-12-14; the warm-up, step-downs, knee swaps and How-to wording are this app's.";
+  VW.guide.sources += credit;
+  GB.guide.sources += credit;
+})();
