@@ -8884,3 +8884,165 @@ var EM_MOVES = (function () {
   VW.guide.sources += credit;
   GB.guide.sources += credit;
 })();
+
+/* =====================================================================
+   DEEPER STRENGTH (Kandy, 2026-12-15)
+
+   Eleven moves from Steph Rose's Instagram carousel "Movements that don't
+   get enough hype" (@steph.rose.phase6 with @phase6fitness,
+   instagram.com/p/DgqXBvmEYy2, one move per slide, slides 2-12).
+
+   Theirs: the eleven moves, their names and the one-line reason on each
+   slide. NOT theirs: every set, rep, hold and weight (the post gives none),
+   the How-to wording, written from watching the clips, the easier / knee /
+   ab-separation lines, the warm-ups and the glute step-downs.
+
+   Where each one goes
+     Both session libraries below       all eleven, once each
+     Random Generator                   eight; the weighted Jefferson curl,
+                                        weighted butterfly and pancake are
+                                        slow mobility work, so they stay out
+                                        of a random strength draw
+     6-Pattern Generator                horse stance (Squat), loaded Cossack
+                                        (Single leg); see PAT_PATTERNS
+     Every other program                a one-tap swap wherever the app
+                                        already programs the easier version;
+                                        see EX_ALTS in app.js
+
+   Same shape as YOGA LEGS: each How-to is written once, registered under
+   its sr_ key and, where it has a `gen`, pushed into GEN_EX. `link` opens
+   the slide itself.
+
+   The ab-separation line: doming or coning down the midline is the sign a
+   move is too much for now (Cleveland Clinic, Diastasis Recti; Hospital for
+   Special Surgery, Diastasis Recti). The light-load line on the Jefferson
+   curl: start with bodyweight, then about 5 lb, and skip it if bending
+   forward brings on back pain (GymnasticBodies; Livestrong).
+   ===================================================================== */
+var SR_MOVES = (function () {
+  var POST = "https://www.instagram.com/p/DgqXBvmEYy2/?img_index=";
+  var SRC = " FROM: Steph Rose, Movements that don't get enough hype (Instagram). The sets and reps are this app's; the post gives none.";
+  var ABS = " AB SEPARATION: if a ridge or dome pops up down the middle of your belly, this one is too much for now. Stop and ";
+  return [
+    { key: "sr_jefferson_curl", name: "Jefferson Curl (Weighted)", link: POST + 2,
+      body: "PLAIN ENGLISH: Rolling your spine down one bone at a time with a light weight in your hands, then rolling back up. It trains the back to be strong while it is rounded, and stretches the hamstrings. HOW MUCH WEIGHT: Own 5 slow reps with empty hands first. Then 5 lb. This is never a heavy lift, so add weight over months, not weeks. HOW: Stand on a sturdy box or step, feet hip-width, legs straight but not locked, the weight hanging in both hands. Tuck your chin. Roll down slowly: neck, upper back, middle back, low back, letting the weight draw your hands toward your toes. Pause and breathe at the bottom. Roll back up in reverse, low back first, head last. Cues: 5 slow counts down, 5 up; Arms hang, they do not lift; Weight stays close to the legs; Stop where the stretch stops being comfortable. EASIER: Jefferson Curl (Bodyweight), standing on the floor. SKIP IT if bending forward gives you back pain, or pain, tingling or numbness in a leg." + ABS + "go back to Cat-Cow." + SRC },
+    { key: "sr_weighted_butterfly", name: "Weighted Butterfly", link: POST + 3,
+      body: "PLAIN ENGLISH: The seated butterfly stretch with a light dumbbell resting on each leg, so the weight helps the inner thighs let go. HOW MUCH WEIGHT: 5 lb a side to start. HOW: Sit tall, on a folded blanket if your low back rounds. Soles of the feet together, knees out to the sides. Stand one dumbbell on each inner thigh, close to the knee but not on the joint, and hold it there with your hand. Breathe slowly and let the weight do the work. To finish, take the weights off first, then lift your knees with your hands. Cues: Sit tall, do not slump; The weight rests, you do not push; A stretch in the inner thigh is right, a pinch in the hip or knee is not. EASIER: no weight, or Supine Butterfly. KNEE HURTING: slide the feet further away from you and leave the weights off." + SRC },
+    { key: "sr_hip_up", name: "Hip-Up to Combat Stance", link: POST + 4,
+      gen: { cat: "full-body", kind: "creative", diff: "medium", sets: 2, scheme: "5 each side", reps: 5, side: true, mins: 4, muscles: ["glutes", "quads", "core"], equip: ["mat"] },
+      body: "PLAIN ENGLISH: Going from sitting on the floor to a half-kneel without using your hands. It is the first half of getting up off the floor, done with control. HOW: Sit on a mat with your knees bent. Fold one shin flat on the floor underneath you and plant the other foot in front. Reach your arms forward and lean your chest over the front foot. Drive your hips up and forward until you are tall in a half-kneel: front foot flat, back knee down, hips forward. Sit back down slowly the same way. Finish the reps, then switch legs. Cues: Lean forward first, then lift; Push through the whole front foot; Squeeze the glute at the top; Lower slowly, do not drop. EASIER: one hand on the floor or a chair, or sit on a cushion or yoga block so you start higher. KNEE HURTING: put a thick pad under the down knee, and if it still complains do Glute Bridges." + SRC },
+    { key: "sr_pancake", name: "Pancake Stretch (Slow Folds)", link: POST + 5,
+      body: "PLAIN ENGLISH: Sitting with your legs wide and folding forward from the hips, up and down, for the inner thighs and hamstrings. HOW: Sit on the floor with your legs wide, on a folded blanket if your low back rounds. Put your hands behind your head, elbows wide. Tip forward from the hips with a long back, as low as you can keep that shape. Stay for one slow breath, then lift back up to tall. On the last rep, walk your hands forward and rest there for three breaths. Cues: Tip the pelvis, do not just round the back; Kneecaps point at the ceiling; Knees can stay a little bent; Never bounce. EASIER: hands on the floor in front of you instead of behind your head. KNEE HURTING: bend the knees more, with a rolled towel under each one." + SRC },
+    { key: "sr_shinbox_extension", name: "Shinbox Extension", link: POST + 6,
+      gen: { cat: "legs", kind: "creative", diff: "medium", sets: 2, scheme: "5 each side", reps: 5, side: true, mins: 4, muscles: ["glutes", "hips", "core"], equip: ["mat"] },
+      body: "PLAIN ENGLISH: From the 90/90 sit, pressing up until you are tall on both knees, then sitting back down. It builds strength in the turned-in and turned-out hip positions that the stretch opens up. HOW: Sit in the 90/90 position: one shin in front of you, the other out to the side, both knees bent about 90 degrees. Hold your hands together at your chest. Press both shins into the floor and drive your hips up and forward until you are tall on your knees, glutes squeezed. Lower slowly back to the sit, then turn to the other side for the next rep. Cues: Both shins push; Finish with the hips all the way forward; Ribs down, no leaning back; Slow on the way down. EASIER: hands on the floor behind you or on a chair, or sit on a cushion. KNEE HURTING: use a thick pad, or do 90/90 Hip Switches without the lift." + SRC },
+    { key: "sr_cossack_squat", name: "Loaded Cossack Squat", link: POST + 7,
+      gen: { cat: "legs", kind: "creative", diff: "medium", sets: 3, scheme: "5 each side · light bell at the chest", reps: 5, side: true, mins: 5, muscles: ["quads", "glutes", "inner-thighs"], equip: ["kettlebell"] },
+      patReps: 5, patScheme: "5 each side · light bell at the chest",
+      body: "PLAIN ENGLISH: A side-to-side squat holding a weight at your chest: one leg bends deep while the other stays long. It trains the hips and inner thighs in a direction ordinary squats miss. HOW MUCH WEIGHT: Own 5 a side with no weight first, then hold 10 lb. HOW: Stand with your feet very wide, holding a kettlebell or one dumbbell at your chest. Shift your weight to one side and sit down over that foot, heel flat, while the other leg stays straight with its toes turned up. Push through the whole foot to come back up, then go to the other side. Cues: Heel stays down on the bending side, so stop there if it lifts; Knee points the same way as the toes; Chest up; Only as deep as you control. EASIER: no weight, holding a door frame, as in Cossack Squat (Assisted). KNEE HURTING: skip this one and do Controlled Glute Step Downs." + SRC },
+    { key: "sr_reverse_nordic", name: "Reverse Nordic Curl", link: POST + 8,
+      gen: { cat: "legs", kind: "creative", diff: "hard", sets: 2, scheme: "5 slow", reps: 5, mins: 4, muscles: ["quads", "core"], equip: ["mat"] },
+      body: "PLAIN ENGLISH: Kneeling and leaning back with your body in one straight line, then pulling yourself up with the front of your thighs. It works the quads while they are stretched long, and it is hard on the knees if you rush it. HOW: Kneel on a thick pad, knees hip-width, arms out in front. Squeeze your glutes so you are straight from knees to head. Lean back slowly, bending only at the knees, as far as you can still come back from. Squeeze the thighs to pull yourself up to tall. Cues: No bend at the hips; Ribs down, low back does not arch; 3-4 counts back; Add range a little at a time over weeks. EASIER: Reverse Nordic (Modified), a 10-degree lean, or hold a long band anchored in front of you to help you back up. KNEE HURTING: skip this one and do Controlled Glute Step Downs." + ABS + "lean back less." + SRC },
+    { key: "sr_arm_bar", name: "Kettlebell Arm Bar", link: POST + 9,
+      gen: { cat: "full-body", kind: "creative", diff: "medium", sets: 2, scheme: "3 slow each side · one slow breath at the top of each", reps: 3, side: true, mins: 5, muscles: ["shoulders", "rotator-cuff", "core"], equip: ["kettlebell"] },
+      body: "PLAIN ENGLISH: Lying down with a light weight held straight up while your body rolls underneath it. It steadies the shoulder and opens the upper back. LEARN IT EMPTY FIRST: a fist, then a shoe balanced on the fist, then a light kettlebell or dumbbell of 5-10 lb. HOW (right side): Lie on your back. Use both hands to bring the weight to your chest, then press it up with the right arm and lock the elbow. Stretch the left arm overhead on the floor. Bend the right knee, push through that foot and roll onto your left side, letting the right leg cross over. Keep turning your chest toward the floor as far as the right arm can stay pointing straight up. Take one slow breath, then roll back. Finish the reps, take the weight down with both hands, and switch sides. Cues: Eyes on the weight until you are steady; Elbow locked, wrist straight; The arm stays vertical and the body moves around it; Shoulder pulled down away from the ear. EASIER: stop on your side and do not roll any further. SHOULDER PINCHING: use no weight and turn less. Keep the space around you clear in case you need to let the weight go." + SRC },
+    { key: "sr_thoracic_bridge", name: "Thoracic Bridge", link: POST + 10,
+      gen: { cat: "full-body", kind: "creative", diff: "hard", sets: 2, scheme: "3 slow each side", reps: 3, side: true, mins: 4, muscles: ["glutes", "upper-back", "shoulders"], equip: ["mat"] },
+      body: "PLAIN ENGLISH: From a low crab position you lift your hips, turn, and reach one arm over and behind you. It opens the chest, the front of the hips and the upper back all at once. HOW: Sit with your feet flat and your knees bent. Put your right hand on the floor behind you, fingers pointing away from you, and lift your hips a little. Press through both feet and the right hand, drive your hips up high, and turn your chest as your left arm reaches up, over and past your head. Look toward the floor under your reaching hand. Pause for one breath, then come back down with control. Do the other side. Cues: Hips go up first, then reach; Push the floor away with the planted hand; The turn comes from the upper back, not the low back; Both feet stay flat. EASIER: Crab Walk position with the hips up and no reach, or Thread the Needle. WRIST OR SHOULDER HURTING: do Thread the Needle." + ABS + "do Thread the Needle." + SRC },
+    { key: "sr_horse_stance", name: "Horse Stance Hold", link: POST + 11,
+      gen: { cat: "legs", kind: "basic", diff: "medium", sets: 3, scheme: "20-30 seconds", sec: 30, mins: 4, muscles: ["quads", "glutes", "inner-thighs"], equip: [] },
+      body: "PLAIN ENGLISH: A wide, low squat that you hold still. No equipment, and the thighs, glutes and inner thighs all work. HOW: Step your feet wide, about twice your shoulder width, toes turned out a little. Bend your knees and sit straight down until your thighs are as close to level as you can hold. Back tall, hands together in front of your chest. Breathe and stay. Cues: Knees press out over the toes, never caving in; Tailbone points down, do not stick it out; Weight on the whole foot; Keep breathing. EASIER: sit higher, or hold for 10-15 seconds. KNEE HURTING: sit only a few inches down, or do a high Wall Sit." + SRC },
+    { key: "sr_ground_locomotion", name: "Ground Locomotion (Beast to Lizard Crawl)", link: POST + 12,
+      gen: { cat: "full-body", kind: "creative", diff: "hard", sets: 2, scheme: "4 steps forward, 4 back · slow", reps: 4, mins: 4, muscles: ["core", "shoulders", "hips"], equip: ["mat"] },
+      body: "PLAIN ENGLISH: Crawling low to the floor: hands and feet down, knees hovering, with a long reaching step and a dip of the chest. Strength, hip range and coordination in one. HOW: Start on your hands and the balls of your feet, knees bent and an inch or two off the floor. Reach one hand forward and step the opposite foot up toward the outside of the other hand. Bend your elbows to lower your chest a little, push back up, and take the next step with the other hand and foot. Go 4 steps forward, then 4 back. Cues: Opposite hand and foot; Hips low and level; Elbows close to your ribs when you dip; Slow and quiet. EASIER: Bear Crawl, with no dip and small steps. SHORT ON ROOM: 2 steps forward, 2 back, twice. WRIST HURTING: hold a pair of dumbbells as handles, or use your fists." + ABS + "do Bird Dog." + SRC }
+  ];
+})();
+
+(function () {
+  SR_MOVES.forEach(function (m) { SYN_TIPS[m.key] = { title: m.name, body: m.body, link: m.link }; });
+  if (typeof GEN_EX === "undefined") return;
+  SR_MOVES.forEach(function (m) {
+    var g = m.gen; if (!g) return;
+    var rec = {
+      id: m.key.replace(/_/g, "-"), name: m.name, equip: g.equip.slice(), muscles: g.muscles.slice(),
+      kind: g.kind, cat: g.cat, diff: g.diff, sets: g.sets, scheme: g.scheme, mins: g.mins,
+      body: m.body, link: m.link
+    };
+    if (g.sec != null) rec.sec = g.sec; else rec.reps = g.reps;
+    if (g.side) rec.side = true;
+    if (m.patReps) { rec.patReps = m.patReps; rec.patScheme = m.patScheme; }
+    if (!GEN_EX.some(function (e) { return e.id === rec.id; })) GEN_EX.push(rec);
+  });
+})();
+
+/* Two rollable sessions: the leg and floor-strength moves in Full Variety
+   Week's Strength library, the hip, spine and shoulder moves in its Mobility
+   library and in Glute & Balance Month's Balance library. Pushed on, with the
+   pre-rolled months left as they were, because changing a shipped day resets
+   its ticks. The glute step-down is this app's standing rule for every
+   workout, not part of the post. */
+(function () {
+  function ex(key, name, needs, o) { return Object.assign({ key: key, name: name, needs: needs }, o || {}); }
+  var BW = "bodyweight", DB = "dumbbells";
+  var STEP = ex("syn_controlled_glute_step_down", "Controlled Glute Step Down", BW, { sets: 2, reps: 8, side: true, scheme: "8-10 per side · Glutes/Quads · low step, lower the free heel in 3s, knee tracks over the toes" });
+  var CHILD = ex("syn_child_s_pose_wide_knee", "Child's Pose (Wide Knee)", BW, { sets: 1, sec: 60, scheme: "60s · Back/Hips · slow breaths" });
+
+  var legs = { key: "deeper_legs_ground", title: "Deeper Strength · Legs & Ground", mins: "~30",
+    focus: "five of Steph Rose's under-hyped moves: floor to half-kneel, loaded Cossack squats, horse stance, reverse Nordics and a low crawl, with a short warm-up before and glute step-downs after",
+    exercises: [
+      ex("wuleg", "Leg Swings", BW, { sets: 1, reps: 10, side: true, scheme: "warm-up · 10 per side, front-to-back, hold something" }),
+      ex("anklerock", "Knee-to-Wall Ankle Rocks", BW, { sets: 1, reps: 10, side: true, scheme: "warm-up · 10 per side · heel stays down" }),
+      ex("sr_hip_up", "Hip-Up to Combat Stance", BW, { sets: 2, reps: 5, side: true, scheme: "5 per side · Glutes/Quads · lean forward first, then lift, no hands if you can · KNEE HURTING: thick pad, or glute bridges" }),
+      ex("sr_cossack_squat", "Loaded Cossack Squat", DB, { sets: 3, reps: 5, side: true, scheme: "5 per side · Quads/Glutes · no weight until 5 a side are easy, then 10 lb at the chest · heel stays down · KNEE HURTING: skip it, the step-downs cover you" }),
+      ex("sr_horse_stance", "Horse Stance Hold", BW, { sets: 3, sec: 30, scheme: "20-30s · Quads/Glutes · knees press out over the toes, back tall · KNEE HURTING: sit only a few inches down" }),
+      ex("sr_reverse_nordic", "Reverse Nordic Curl", BW, { sets: 2, reps: 5, scheme: "5 slow · Quads · straight line from knees to head, lean only as far as you can come back from · KNEE HURTING: skip it" }),
+      ex("sr_ground_locomotion", "Ground Locomotion (Beast to Lizard Crawl)", BW, { sets: 2, reps: 4, scheme: "4 steps forward + 4 back · Core/Shoulders · opposite hand and foot, hips low · EASIER: bear crawl · BELLY DOMING: bird dog" }),
+      STEP, CHILD
+    ] };
+  var hips = { key: "deeper_hips_spine", title: "Deeper Strength · Hips & Spine", mins: "~30",
+    focus: "six of Steph Rose's under-hyped moves: shinbox extensions, weighted butterfly, pancake folds, a light Jefferson curl, the kettlebell arm bar and the thoracic bridge, with glute step-downs after",
+    exercises: [
+      ex("syn_cat_cow_breath_led", "Cat-Cow (Breath-Led)", BW, { sets: 1, reps: 8, scheme: "warm-up · 8 cycles · move with the breath" }),
+      ex("syn_thread_the_needle", "Thread the Needle", BW, { sets: 1, reps: 8, side: true, scheme: "warm-up · 8 each side · slow" }),
+      ex("sr_shinbox_extension", "Shinbox Extension", BW, { sets: 2, reps: 5, side: true, scheme: "5 per side · Glutes/Hips · both shins push, hips all the way forward · KNEE HURTING: 90/90 switches, no lift" }),
+      ex("sr_weighted_butterfly", "Weighted Butterfly", DB, { sets: 2, sec: 45, scheme: "45s · Hip Adductors · 5 lb resting on each inner thigh, sit tall · KNEE HURTING: no weight, feet further away" }),
+      ex("sr_pancake", "Pancake Stretch (Slow Folds)", BW, { sets: 2, reps: 5, scheme: "5 slow folds · Adductors/Hamstrings · tip from the hips, one breath at the bottom, no bouncing" }),
+      ex("sr_jefferson_curl", "Jefferson Curl (Weighted)", DB, { sets: 2, reps: 5, scheme: "5 very slow · Spinal Erectors/Hamstrings · empty hands first, then 5 lb · BACK PAIN BENDING FORWARD: skip it · BELLY DOMING: cat-cow" }),
+      ex("sr_arm_bar", "Kettlebell Arm Bar", DB, { sets: 2, reps: 3, side: true, scheme: "3 slow per side · Shoulders/Core · empty fist first, then 5-10 lb · the arm stays vertical, the body rolls" }),
+      ex("sr_thoracic_bridge", "Thoracic Bridge", BW, { sets: 2, reps: 3, side: true, scheme: "3 slow per side · Upper Back/Shoulders · hips up first, then reach over · WRIST OR SHOULDER HURTING, OR BELLY DOMING: thread the needle" }),
+      STEP, CHILD
+    ] };
+  var cardL = { kicker: "Today", title: "Control first, weight later",
+    body: "Do the first set of everything with no weight. Pick up the bell for the Cossack only when 5 a side feel easy with the heel down. Short rests are fine between the floor moves; take a full minute before the reverse Nordics." };
+  var cardH = { kicker: "Today", title: "Light means light",
+    body: "Five pounds is plenty for the butterfly and the Jefferson curl, and the arm bar starts with an empty fist. Everything is slow. The thoracic bridge comes near the end on purpose, once the hips and upper back are warm." };
+
+  var VW = VW_PLAN, GB = GB_PLAN;
+  function add(list, s) { if (!list.some(function (x) { return x.key === s.key; })) list.push(s); }
+  add(VW.sessions.strength, legs);
+  add(VW.sessions.mobility, hips);
+  add(GB.sessions.balance, hips);
+  VW.guide.days["Strength · " + legs.title] = cardL;
+  VW.guide.days["Mobility · " + hips.title] = cardH;
+  GB.guide.days["Balance · " + hips.title] = cardH;
+
+  /* keep both guides' counts and lists true */
+  var g0 = VW.guide.groups[0].items, g1 = VW.guide.groups[1].items;
+  g0[0].title = "Strength (" + VW.sessions.strength.length + ")";
+  g0[0].body = g0[0].body.replace("Long Bands · Hinge, Lunge & Pulldown.", "Long Bands · Hinge, Lunge & Pulldown, Deeper Strength · Legs & Ground.");
+  g0[1].title = "Mobility (" + VW.sessions.mobility.length + ")";
+  g0[1].body = g0[1].body.replace("Yoga Legs · Strength & Balance.", "Yoga Legs · Strength & Balance, Deeper Strength · Hips & Spine.");
+  var from = "; Deeper Strength is built from eleven moves in Steph Rose's Instagram post, with this app's sets and reps.";
+  g1[0].body = g1[0].body.replace(/\.$/, from);
+  g1[1].body = g1[1].body.replace(/\.$/, from);
+  VW.guide.blurb = VW.guide.blurb.replace("Fourteen strength sessions, twenty-two mobility sessions", "Fifteen strength sessions, twenty-three mobility sessions");
+
+  var gb = GB.guide.groups[0].items[3];
+  gb.title = gb.title.replace("library of ten", "library of eleven");
+  gb.body = gb.body.replace("the 15-minute Hips & Pelvis Snack, and Yoga Legs · Strength & Balance (Esther Marie Yoga).", "the 15-minute Hips & Pelvis Snack, Yoga Legs · Strength & Balance (Esther Marie Yoga), and Deeper Strength · Hips & Spine (Steph Rose).");
+  var gs = GB.guide.groups[1].items[2];
+  gs.body = gs.body.replace(/\.$/, from);
+  var credit = " Deeper Strength: the eleven moves and their names are from Steph Rose (@steph.rose.phase6), instagram.com/p/DgqXBvmEYy2, viewed 2026-12-15; the sets, reps, weights, warm-ups, step-downs, swaps and How-to wording are this app's. Belly doming as a sign to stop: Cleveland Clinic, Diastasis Recti, and Hospital for Special Surgery, Diastasis Recti.";
+  VW.guide.sources += credit;
+  GB.guide.sources += credit;
+})();

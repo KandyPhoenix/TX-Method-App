@@ -116,6 +116,12 @@ const MM_NAME_RULES = [
   /* Specific names first: several of these contain a word a broader rule
      below would grab ("Leg Curl" is not a biceps curl, "Pallof Press" is
      not a shoulder press, "Rotational Throw" contains "row"). */
+  [/combat stance/i,                                                 { p: ['glutes', 'quads'], s: ['core'] }],
+  [/shinbox/i,                                                       { p: ['glutes', 'hips'], s: ['core'] }],
+  [/horse stance/i,                                                  { p: ['quads', 'glutes'], s: ['hips'] }],
+  [/arm bar/i,                                                       { p: ['shoulders'], s: ['core'] }],
+  [/thoracic bridge/i,                                               { p: ['glutes', 'back'], s: ['shoulders'] }],
+  [/locomotion|lizard crawl/i,                                       { p: ['core', 'shoulders'], s: ['hips'] }],
   [/warrior 3/i,                                                     { p: ['glutes', 'hamstrings'], s: ['core'] }],
   [/shiva/i,                                                         { p: ['glutes', 'quads'], s: ['core'] }],
   [/thruster|squat[- ]to[- ]press/i,                                  { p: ['quads', 'shoulders'], s: ['glutes', 'triceps'] }],
@@ -459,6 +465,17 @@ const MM_ANATOMY = {
 
 /* First matching rule wins; p = the movers, s = the helpers. */
 const MM_SPECIFIC_RULES = [
+  /* Deeper Strength, same reason: a Jefferson curl is not a biceps curl and
+     a reverse Nordic is quads, not hamstrings (both app versions of each) */
+  [/jefferson/i,                                          { p: ['erectors', 'hams'], s: ['multifidus'] }],
+  [/reverse nordic/i,                                     { p: ['quad_rf', 'quad_vl', 'quad_vm'], s: ['tva', 'glute_max'] }],
+  [/combat stance/i,                                      { p: ['glute_max', 'quad_vl', 'quad_vm'], s: ['glute_med', 'tva'] }],
+  [/shinbox/i,                                            { p: ['glute_max', 'glute_med'], s: ['adductors', 'tva'] }],
+  [/horse stance/i,                                       { p: ['quad_vl', 'quad_vm', 'glute_max', 'adductors'], s: ['glute_med'] }],
+  [/loaded cossack/i,                                     { p: ['quad_vl', 'quad_vm', 'glute_max', 'adductors'], s: ['glute_med', 'tva'] }],
+  [/arm bar/i,                                            { p: ['rotator', 'serratus'], s: ['delt_p', 'obl'] }],
+  [/thoracic bridge/i,                                    { p: ['glute_max', 'erectors'], s: ['delt_p', 'rhomb'] }],
+  [/locomotion \(|lizard crawl/i,                         { p: ['tva', 'serratus'], s: ['delt_a', 'triceps_b', 'obl'] }],
   /* yoga legs: each name holds a word a broader rule below would grab */
   [/lunge heel lift/i,                                    { p: ['quad_vm', 'quad_vl', 'gastroc'], s: ['soleus', 'glute_max'] }],
   [/hinge fold/i,                                         { p: ['quad_vl', 'quad_vm', 'glute_max', 'hams'], s: ['adductors', 'erectors'] }],

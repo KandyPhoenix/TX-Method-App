@@ -1163,12 +1163,17 @@ function genRegisterTips() {
    leg routine (EM_MOVES in plans-data.js), two under Squat and four under
    Single leg. They give those two patterns real choices on a no-equipment
    day, where Squat used to be the wall sit every time.
+
+   Deeper Strength (2026-12-15): two of Steph Rose's moves (SR_MOVES in
+   plans-data.js), the horse stance hold under Squat and the loaded Cossack
+   squat under Single leg.
    ===================================================================== */
 const PAT_PATTERNS = [
   { id: 'squat',  name: 'Squat',      icon: '🦵', hits: 'hamstrings, quads and glutes', sets: 3, reps: 6,
     pool: ['x-back-squat', 'box-squat', 'goblet-squat', 'tempo-goblet-squat', 'kb-sumo-squat', 'wall-sit',
            'lb-front-squat',
-           'em-wide-squat-fold', 'em-goddess-lunge'] },
+           'em-wide-squat-fold', 'em-goddess-lunge',
+           'sr-horse-stance'] },
   { id: 'bend',   name: 'Bend',       icon: '🍑', hits: 'hamstrings and glutes', sets: 3, reps: 10,
     pool: ['deadlift', 'sumo-deadlift', 'romanian-deadlift', 'db-rdl', 'good-mornings', 'kb-swing',
            'hip-thrust', 'banded-hip-thrust', 'glute-bridge', 'frog-pumps',
@@ -1186,7 +1191,8 @@ const PAT_PATTERNS = [
     pool: ['x-reverse-lunge', 'step-ups', 'glute-step-downs', 'split-squat', 'barbell-lunge',
            'single-leg-rdl', 'single-leg-hip-thrust',
            'lb-split-squat',
-           'em-heel-lift-lunge', 'em-lunge-lean', 'em-warrior3-taps', 'em-shiva-squat'] },
+           'em-heel-lift-lunge', 'em-lunge-lean', 'em-warrior3-taps', 'em-shiva-squat',
+           'sr-cossack-squat'] },
   { id: 'core',   name: 'Core',       icon: '🧘', hits: 'abs and obliques', sets: 3, fail: true,
     pool: ['dead-bug', 'farmer-carry', 'plank', 'hollow-body-hold', 'bird-dog', 'pallof-press',
            'side-plank-dips', 'plank-shoulder-tap', 'russian-twist', 'bicycle-crunches', 'scissors',
@@ -1257,7 +1263,7 @@ const PAT_GUIDE = (function () {
       { title: 'The six patterns', icon: '🧩', tone: 'cycle', items: patternItems },
       { title: 'Watch for', icon: '⚠️', tone: 'warn', items: [
         { title: 'Your knees: choose the squat and single-leg picks yourself',
-          body: 'The knee setting in Setup only swaps the barbell back squat and the Shiva squat here. It does not swap goblet squats, step-ups, lunges or split squats when the generator picks them. On a sore-knee day, choose from the lists: box squat, wall sit or the long-band front squat (to a knee-height box) for squat; glute step-downs, single-leg Romanian deadlift or single-leg hip thrust for single leg. The high-lunge and goddess-squat picks bend the knee too; their How-tos each carry a KNEE HURTING line.' },
+          body: 'The knee setting in Setup only swaps the barbell back squat, the Shiva squat and the loaded Cossack squat here. It does not swap goblet squats, step-ups, lunges or split squats when the generator picks them. On a sore-knee day, choose from the lists: box squat, wall sit or the long-band front squat (to a knee-height box) for squat; glute step-downs, single-leg Romanian deadlift or single-leg hip thrust for single leg. The high-lunge, goddess-squat and horse-stance picks bend the knee too; their How-tos each carry a KNEE HURTING line.' },
         { title: 'Some picks are hard ones',
           body: 'Archer push-ups, tempo pull-ups, hanging leg raises, the Shiva squat and the barbell lifts can come up on Medium. Set the difficulty to Easy, or pick something else from the list, if a pick is beyond today.' }
       ] },
@@ -1709,7 +1715,9 @@ const KNEE_AVOID = [
   'syn_walking_lunges', 'wu_step_up', 'wu_weighted_step_up_glute',
   'sims_squat_jump', 'sims_box_jump',
   'pw_jump', 'pw_goblet_squat', 'pw_fast_step_up',   /* Strength & Speed 45+ */
-  'em_shiva_squat', 'gen_em-shiva-squat'             /* single-leg squat, yoga legs */
+  'em_shiva_squat', 'gen_em-shiva-squat',            /* single-leg squat, yoga legs */
+  'sr_cossack_squat', 'gen_sr-cossack-squat',        /* Deeper Strength */
+  'sr_reverse_nordic', 'gen_sr-reverse-nordic'
 ];
 
 /* the cautions currently switched on, as a stable cache key ('' when none) */
@@ -1735,7 +1743,8 @@ const PRIORITY_MUSCLES = {
   glutes: {
     label: 'Glutes',
     test: (e) => /glute/i.test(e.scheme || '') ||
-                 /glute|hip thrust|hip bridge|bridge/i.test(e.name || '')
+                 (/glute|hip thrust|hip bridge|bridge/i.test(e.name || '') &&
+                  !/thoracic bridge/i.test(e.name || ''))   /* an upper-back opener: it wants its warm-up first */
   }
 };
 function fpPriority() {
@@ -1860,11 +1869,38 @@ function footprintDay(d) {
    fresh — the honest answer, since it is a different exercise. */
 const EX_ALTS = {
   syn_barbell_hip_thrust: 'lb_hip_thrust',
-  syn_hip_thrusts:        'lb_hip_thrust'
+  syn_hip_thrusts:        'lb_hip_thrust',
+  /* Deeper Strength (2026-12-15): the harder version of a movement these
+     programs already carry, so every plan it fits can have it without a
+     shipped day changing. Off until tapped. A sore-knee day still swaps the
+     Cossack and the reverse Nordic out, because footprintDay runs after. */
+  syn_jefferson_curl_bodyweight:   'sr_jefferson_curl',
+  syn_cossack_squat_assisted:      'sr_cossack_squat',
+  syn_cossack_squat_flow_assisted: 'sr_cossack_squat',
+  syn_reverse_nordic_modified:     'sr_reverse_nordic',
+  syn_active_pancake_stretch:      'sr_pancake',
+  syn_90_90_hip_switches:          'sr_shinbox_extension',
+  n9090:                           'sr_shinbox_extension',
+  syn_slow_get_up_to_standing:     'sr_hip_up',
+  syn_bear_crawl:                  'sr_ground_locomotion'
 };
 const ALT_EX = {
   lb_hip_thrust: { name: 'Long-Band Hip Thrust', needs: 'bodyweight', part: 'Glutes',
-                   how: '#2 or #3 band pinned under both feet, loop over the hips · squeeze hard at the top' }
+                   how: '#2 or #3 band pinned under both feet, loop over the hips · squeeze hard at the top' },
+  sr_jefferson_curl:    { name: 'Jefferson Curl (Weighted)', needs: 'dumbbells', part: 'Spinal Erectors/Hamstrings',
+                          how: 'very slow · 5 lb to start · back pain bending forward or belly doming: go back to the original' },
+  sr_cossack_squat:     { name: 'Loaded Cossack Squat', needs: 'dumbbells', part: 'Quads/Glutes',
+                          how: '10 lb at the chest to start · heel stays down' },
+  sr_reverse_nordic:    { name: 'Reverse Nordic Curl', needs: 'bodyweight', part: 'Quads',
+                          how: 'slow · straight line from knees to head · only as far back as you can return from' },
+  sr_pancake:           { name: 'Pancake Stretch (Slow Folds)', needs: 'bodyweight', part: 'Adductors/Hamstrings',
+                          how: 'hands behind the head, tip from the hips, one breath at the bottom' },
+  sr_shinbox_extension: { name: 'Shinbox Extension', needs: 'bodyweight', part: 'Glutes/Hips',
+                          how: 'press both shins down, hips all the way forward, switch sides each rep' },
+  sr_hip_up:            { name: 'Hip-Up to Combat Stance', needs: 'bodyweight', part: 'Glutes/Quads',
+                          how: 'sit to half-kneel, no hands if you can, lower slowly' },
+  sr_ground_locomotion: { name: 'Ground Locomotion (Beast to Lizard Crawl)', needs: 'bodyweight', part: 'Core/Shoulders',
+                          how: 'that many steps forward, then the same back · opposite hand and foot, small chest dip · belly doming: go back to the original' }
 };
 function altSwaps() { return (S.settings && S.settings.altSwaps) || {}; }
 function altSig() { const a = altSwaps(); return Object.keys(a).sort().map(k => k + '>' + a[k]).join(','); }
@@ -3663,6 +3699,8 @@ const SYN_LOAD = {
     wu_db_glute_bridge:               { src: 'squat',    pct: 0.30, type: 'db'   },
     sims_suitcase_carry:              { src: 'deadlift', pct: 0.25, type: 'hand', prog: false },
     sims_farmer_carry:                { src: 'deadlift', pct: 0.30, type: 'hand', prog: false },
+    sr_jefferson_curl:                { start: 5,  type: 'db', prog: false },
+    sr_arm_bar:                       { start: 5,  type: 'db', prog: false },
   },
   /* Full Variety Week: the union of the strength libraries it rolls from.
      Same rules as Glute & Balance Month and SuperAge 120 for the 8-12 rep
@@ -3694,6 +3732,10 @@ const SYN_LOAD = {
     tgu:                              { start: 10, type: 'hand' },
     kb_halo:                          { start: 10, type: 'db', prog: false },
     kb_clean_press:                   { src: 'press',    pct: 0.30, type: 'hand' },
+    /* Deeper Strength: light on purpose, and they stay there until you change them */
+    sr_cossack_squat:                 { start: 10, type: 'db', prog: false },
+    sr_jefferson_curl:                { start: 5,  type: 'db', prog: false },
+    sr_arm_bar:                       { start: 5,  type: 'db', prog: false },
   },
   'syn-dumbbell-49-supersets': {
     syn_dumbbell_bench_press:         { start: 10, type: 'hand' },   /* Flat DB Press */
@@ -3805,6 +3847,7 @@ const SYN_LOAD = {
     'gen_step-ups':                   { src: 'squat',    pct: 0.15,  type: 'hand' },   /* = stepup */
     'gen_split-squat':                { src: 'squat',    pct: 0.15,  type: 'hand' },   /* = splitsquatecc */
     'gen_single-leg-rdl':             { src: 'deadlift', pct: 0.12,  type: 'hand' },   /* wu_single_leg_rdl .15, trimmed */
+    'gen_sr-cossack-squat':           { start: 10, type: 'db', prog: false },
     'gen_barbell-lunge':              { src: 'squat',    pct: 0.325, type: 'bar'  },   /* .45 x 8+3, low on purpose */
     /* core · to failure: a suggestion, no automatic progression */
     'gen_russian-twist':              { start: 10, type: 'db', prog: false },
@@ -10435,26 +10478,26 @@ const WHY_TEXT = {
    'skip' means no line (rest, meditation, sport drills, mixed circuits) */
 const WHY_PATTERNS = [
   ['skip', /neck|wrist push|cobra press|punching bag|shadow box|rest day|easy recovery|meditation|savasana|shavasana|corpse|body scan|circuit|amrap|tabata|emom|complex|man makers|granby|breakfall|sprawl|sit-?outs|hip heist|inversion|finger tendon|technical stand|chin tuck/i],
-  ['mobility', /stretch|leg swing|arm swing|spinal twist|spine twist|walk-around|inchworm|pose|forward fold|butterfly|happy baby|figure.?8|isolation|frog rocks|book open|lateral reach|shake|neck roll|legs up|jefferson/i],
-  ['shoulder', /band (external|internal) rotation|y-?t-?w|trap-?3|wall angel|serratus|scapular|wall slide|arm haulers|snow angel|dislocates|pass-?through|swimmers|pilates swimming/i],
+  ['mobility', /stretch|leg swing|arm swing|spinal twist|spine twist|walk-around|inchworm|pose|forward fold|butterfly|happy baby|figure.?8|isolation|pancake|thoracic bridge|frog rocks|book open|lateral reach|shake|neck roll|legs up|jefferson/i],
+  ['shoulder', /arm bar|band (external|internal) rotation|y-?t-?w|trap-?3|wall angel|serratus|scapular|wall slide|arm haulers|snow angel|dislocates|pass-?through|swimmers|pilates swimming/i],
   ['delts', /lateral raise|front raise/i],
   ['pull', /rear delt|reverse fl(y|ies|yes)|pull-?over|shrug/i],
   ['arms', /tricep|skull|overhead extension/i],
   ['ham', /hamstring curl|leg curl|nordic ham/i],
   ['knee', /terminal knee|reverse nordic|knee extension/i],
-  ['getup', /get-?up/i],
+  ['getup', /get-?up|combat stance/i],
   ['agility', /carioca|shuffle|step drills|agility/i],
   ['cardio', /jump.?rope|jumprope|skip rope|jumping jack|high knees|butt kicks|cycling/i],
   ['single', /lunge|split.?squat|bulgarian|step.?up|step.?down|b.?stance|single.?leg (squat|deadlift|rdl)|shiva|skater squat|pistol|cossack|lateral squat/i],
-  ['bridge', /band.?walk|monster walk|lateral.*walk|side.?steps?|clam|bridge|hip thrust|abduct|adduct|glute kickback|donkey kick|fire hydrant|frog pump|hip extension|hip pulses/i],
-  ['core', /pallof|plank|dead.?bug|bird.?dog|hollow|crunch|sit.?up|situp|leg raise|twist|v.?up|mountain|roll.?up|rolling like|hundred|teaser|the saw|swan|scissors|side kicks|toe taps|heel slides|fallouts|tva|leg slides|the knack|\babs?\b|core|woodchop|anti.?rot|bear|crab|stir the pot|windmill/i],
+  ['bridge', /shinbox|band.?walk|monster walk|lateral.*walk|side.?steps?|clam|bridge|hip thrust|abduct|adduct|glute kickback|donkey kick|fire hydrant|frog pump|hip extension|hip pulses/i],
+  ['core', /pallof|plank|dead.?bug|bird.?dog|hollow|crunch|sit.?up|situp|leg raise|twist|v.?up|mountain|roll.?up|rolling like|hundred|teaser|the saw|swan|scissors|side kicks|toe taps|heel slides|fallouts|tva|leg slides|the knack|\babs?\b|core|woodchop|anti.?rot|bear|crab|stir the pot|windmill|locomotion/i],
   ['pelvic', /kegel|pelvic|pf_|flick|360.?breath/i],
   ['balance', /balance|warrior.?3|single.?leg stance|stork|tandem|tightrope|eyes.?closed|wobble/i],
   ['power', /jump|slam|throw|explosive|pogo|bound|sprint|skater|fast|speed|power|plyo|\bhops?\b|med.?ball|burpee|high pull/i],
   ['cardio', /zone.?2|4.?x.?4|n44_|interval|treadmill|\bbike\b|\bride\b|\bwalk|jog|rower|elliptical|stair|\bspin\b|wucardio|brisk/i],
   ['carry', /carry|farmer|suitcase|waiter|front.?rack|goblet hold/i],
   ['grip', /dead.?hang|active hang|towel hang|grip strength|wrist curl/i],
-  ['squat', /squat|sit.?to.?stand|chair|wall sit|leg press|box sit/i],
+  ['squat', /squat|horse stance|sit.?to.?stand|chair|wall sit|leg press|box sit/i],
   ['hinge', /deadlift|rdl|hinge|good.?morning|(kettlebell|kb|light|dumbbell|db).{0,12}swing|clean|hyperext|back extension|superman/i],
   ['vpush', /overhead|shoulder press|push press|military|arnold|pike|landmine press|ohp|z.?press/i],
   ['hpush', /push.?up|pushup|bench|chest press|floor press|\bfly|flye|dip|\bpress\b/i],
