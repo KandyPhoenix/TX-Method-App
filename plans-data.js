@@ -8652,6 +8652,44 @@ var LB_MOVES = (function () {
   });
 })();
 
+/* =====================================================================
+   SQUAT COMBO — two bodyweight moves from a reel (Kandy, 2026-12-15)
+
+   Source: @midlifehormoneresets on Instagram, reel DgtfhzdB8eq, "Don't
+   underestimate this squat combo". Instagram labels it "AI content".
+
+   Theirs: the two names and the dose, 3 x 30 reps each.
+   NOT theirs: the how-to wording, the build-up, the knee line and the
+   alternating reading of "30 reps" (30 in total, 15 a side).
+
+   The 6-second clip shows ONE movement on a loop: hands on a rail, feet
+   wide and planted, a deep squat with the hips back, then up with the hips
+   coming toward the rail. Nobody steps and the heels do not alternate, so
+   the first how-to follows the clip and says so, and the second is written
+   from the name alone and says that too.
+
+   Generator and library only. They are not in the 6-Pattern squat pool:
+   that slot is a loaded 3 x 6, and these are high-rep endurance moves.
+   ===================================================================== */
+(function () {
+  if (typeof GEN_EX === "undefined") return;
+  [
+    { id: "wide-squat-walk", name: "Wide Squat Walk (Hands on Rail)",
+      link: "https://www.instagram.com/reel/DgtfhzdB8eq/",   /* not on the heel lifts: the clip does not show them */
+      equip: [], muscles: ["quads", "glutes", "inner-thighs", "calves", "core"],
+      kind: "creative", cat: "legs", diff: "medium", sets: 3, reps: 30, mins: 6,
+      scheme: "30 · hands on a rail or counter · KNEE HURTING: half depth, both heels down",
+      body: "PLAIN ENGLISH: A deep, wide squat with your hands on something solid, so you can sink low and use your arms for balance. HOW: Face a treadmill rail, rack upright or kitchen counter that cannot move, and hold it with both hands. Step your feet well wider than your shoulders, toes turned out a little. Bend your knees and send your hips back and down until your arms are long and your chest tips forward between them. Push through your feet to stand, and bring your hips forward toward the rail as your chest comes up. That is one rep. Keep it smooth, with no bounce at the bottom. Cues: Knees point the same way as your toes; Hands are for balance, not for hauling yourself up; Only as low as you can control. BUILD UP: the reel's dose is 3 sets of 30. If that is too much today, start with 10 to 15 and add a few reps each time. KNEE HURTING: go half as deep, keep both heels flat and bring the feet in a little; stop if the pain is sharp. ABOUT THE NAME: the reel calls this a walk, but in the clip the feet stay planted. In the clip the near heel also stays lifted; heels down is the steadier place to start. PAIR WITH: Alternating Heel Lifts (Wide Squat), the other half of the combo. Source: @midlifehormoneresets on Instagram (labelled AI content)." },
+    { id: "wide-squat-heel-lifts", name: "Alternating Heel Lifts (Wide Squat)",
+      equip: [], muscles: ["calves", "quads", "glutes", "inner-thighs", "balance"],
+      kind: "creative", cat: "legs", diff: "medium", sets: 3, reps: 30, mins: 5,
+      scheme: "30 total, 15 each side · alternate heels · hands on a rail or counter · KNEE HURTING: stand taller",
+      body: "PLAIN ENGLISH: Hold a wide squat and lift one heel at a time, so the calves work while the thighs and glutes hold you still. HOW: Hold a rail, rack upright or counter that cannot move. Step your feet well wider than your shoulders, toes turned out a little, and bend your knees into a squat you can hold. Keep your hips level and lift one heel until you are on the ball of that foot, then lower it with control. Lift the other heel. Each lift is one rep, so 30 reps is 15 a side. Cues: Hips stay at one height, no bobbing; Knees point the same way as your toes; Press through the big toe side of the foot as the heel comes up; Lower the heel, do not drop it. BUILD UP: the reel's dose is 3 sets of 30. If that is too much today, start with 10 to 16 and add a few reps each time. KNEE HURTING: stand taller with only a small bend, or do the lifts with straight legs; stop if the pain is sharp. ABOUT THIS HOW-TO: the reel names this move but its clip does not show it, so these steps are this app's. PAIR WITH: Wide Squat Walk (Hands on Rail), the other half of the combo. Source: @midlifehormoneresets on Instagram (labelled AI content)." }
+  ].forEach(function (rec) {
+    if (!GEN_EX.some(function (e) { return e.id === rec.id; })) GEN_EX.push(rec);
+  });
+})();
+
 /* Five Full Variety Week sessions, one per library and two for strength,
    so whichever slot you roll there is a long-band session in it. Pushed
    onto the libraries like the Variety additions; the pre-rolled month is
