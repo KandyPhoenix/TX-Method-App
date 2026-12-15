@@ -10415,6 +10415,9 @@ const WHY_TEXT = {
 /* first match wins, so the specific rules sit above the broad ones;
    'skip' means no line (rest, meditation, sport drills, mixed circuits) */
 const WHY_PATTERNS = [
+  /* the reel combo: "Walk" would read as cardio and "Squat" would hide the calf work */
+  ['squat', /wide.?squat.?walk/i],
+  ['lowleg', /wide.?squat.?heel.?lift/i],
   ['skip', /neck|wrist push|cobra press|punching bag|shadow box|rest day|easy recovery|meditation|savasana|shavasana|corpse|body scan|circuit|amrap|tabata|emom|complex|man makers|granby|breakfall|sprawl|sit-?outs|hip heist|inversion|finger tendon|technical stand|chin tuck/i],
   ['mobility', /stretch|leg swing|arm swing|spinal twist|spine twist|walk-around|inchworm|pose|forward fold|butterfly|happy baby|figure.?8|isolation|frog rocks|book open|lateral reach|shake|neck roll|legs up|jefferson/i],
   ['shoulder', /band (external|internal) rotation|y-?t-?w|trap-?3|wall angel|serratus|scapular|wall slide|arm haulers|snow angel|dislocates|pass-?through|swimmers|pilates swimming/i],

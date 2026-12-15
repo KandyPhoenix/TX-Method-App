@@ -457,6 +457,7 @@ const MM_ANATOMY = {
 
 /* First matching rule wins; p = the movers, s = the helpers. */
 const MM_SPECIFIC_RULES = [
+  [/wide[- ]?squat[- ]?heel[- ]?lift/i,                   { p: ['soleus', 'gastroc'], s: ['quad_vl', 'quad_vm', 'quad_rf', 'glute_max', 'adductors'] }],
   [/clam ?shell|fire hydrant|band walk|lateral.*walk|side[- ]?l(ying|eg).*(raise|lift)|hip (er|abduction)/i, { p: ['glute_med', 'glute_min'], s: ['glute_max'] }],
   [/single[- ]?leg (glute )?bridge/i,                     { p: ['glute_max', 'hams'], s: ['glute_med', 'tva'] }],
   [/glute bridge|hip thrust|bridge\b|donkey kick/i,       { p: ['glute_max'], s: ['hams', 'pf'] }],
