@@ -1621,7 +1621,8 @@ const SYN_ICO = {
   'strength-speed-45plus-12w': '\u{1F3C3}',
   'superage-120-4x30': '\u{23F1}\u{FE0F}',
   'glute-balance-month': '\u{1F351}',
-  'variety-week': '\u{1F3B2}'
+  'variety-week': '\u{1F3B2}',
+  'two-day-six-patterns-24w': '\u{1F9E9}'
 };
 const SYN_TAG = {
   'ppl': 'Strength', 'upper-lower': 'Strength', 'full-body': 'Strength',
@@ -1633,7 +1634,8 @@ const SYN_TAG = {
   'strength-speed-45plus-12w': 'Power',
   'superage-120-4x30': 'Longevity',
   'glute-balance-month': 'Strength',
-  'variety-week': 'Adaptive'
+  'variety-week': 'Adaptive',
+  'two-day-six-patterns-24w': 'Strength'
 };
 const SYN_GRP = {
   'asian-pilates-3x': 'recovery', 'mobility-snacks-4x': 'recovery',
@@ -3695,6 +3697,28 @@ const SYN_LOAD = {
     kb_halo:                          { start: 10, type: 'db', prog: false },
     kb_clean_press:                   { src: 'press',    pct: 0.30, type: 'hand' },
   },
+  /* 2 Days 4 Gains: the same patterns and rep targets as the 6-Pattern
+     Generator, so the same light starting ratios (3 reps in reserve; see the
+     'pat6' note below). The carry runs to failure and gets a suggestion only.
+     The pulldown (band at home), dead bug and step-down progress by reps. */
+  'syn-two-day-six-patterns-24w': {
+    'gen_box-squat':                  { src: 'squat',    pct: 0.700, type: 'bar'  },
+    syn_goblet_squats:                { src: 'squat',    pct: 0.25,  type: 'db'   },
+    syn_squats:                       { src: 'squat',    pct: 0.778, type: 'bar'  },
+    wu_heel_elevated_squat:           { src: 'squat',    pct: 0.15,  type: 'hand' },   /* leg press stand-in; low, it is new to the knees */
+    syn_weighted_crunch:              { start: 5, type: 'db', prog: false },   /* to failure: a suggestion only */
+    wu_db_glute_bridge:               { src: 'squat',    pct: 0.30,  type: 'db'   },
+    syn_barbell_hip_thrust:           { src: 'squat',    pct: 0.667, type: 'bar'  },
+    syn_deadlift:                     { src: 'deadlift', pct: 0.667, type: 'bar'  },
+    syn_incline_dumbbell_press:       { src: 'bench',    pct: 0.25,  type: 'hand' },
+    syn_bench_press:                  { src: 'bench',    pct: 0.722, type: 'bar'  },
+    syn_overhead_press:               { src: 'press',    pct: 0.722, type: 'bar'  },
+    syn_single_arm_dumbbell_row:      { src: 'bench',    pct: 0.30,  type: 'hand' },
+    syn_barbell_rows:                 { src: 'bench',    pct: 0.650, type: 'bar'  },
+    syn_reverse_lunges:               { src: 'squat',    pct: 0.15,  type: 'hand' },
+    stepup:                           { src: 'squat',    pct: 0.15,  type: 'hand' },
+    sims_farmer_carry:                { src: 'deadlift', pct: 0.30,  type: 'hand', prog: false },
+  },
   'syn-dumbbell-49-supersets': {
     syn_dumbbell_bench_press:         { start: 10, type: 'hand' },   /* Flat DB Press */
     syn_incline_dumbbell_press:       { start: 10, type: 'hand' },   /* Incline DB Press */
@@ -4946,6 +4970,7 @@ const FORM_VIDEOS = {
   carioca:                                        'R3__Q_SulyM',   // How To Do The CARIOCA EXERCISE | Exercise Demonstration Video and Guide — Live Lean TV Daily Exercises
   carryintervals:                                 'z7E_YU9P1jU',   // How to Perform the Farmer’s Carry — Dr. Carl Baird
   crosscrawl:                                     'Slw1dQrm4R4',   // Cross crawl March — SAPT Strength
+  syn_weighted_crunch:                            '9T4WQGlKCRk',   // the unweighted crunch clip below, for form
   crunches:                                       '9T4WQGlKCRk',   // How to Do Crunches Properly for Stronger Abs | Workout for Beginners | Abs — wearecult
   dbhinge:                                        'Ipi8_vz8_z0',   // Dumbbell Deadlift Technique – Perfect Form Video Tutorial Guide — Fit Father Project - Fitness For Busy Fathers
   dblunge:                                        'xrPteyQLGAo',   // How To Reverse Lunge — PureGym
