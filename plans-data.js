@@ -8884,3 +8884,138 @@ var EM_MOVES = (function () {
   VW.guide.sources += credit;
   GB.guide.sources += credit;
 })();
+
+/* =====================================================================
+   2 Days 4 Gains (Kandy, 2026-12-31)
+
+   Source: @holistichealthplanet's Instagram carousel on strength coach
+   Billy Holman's two-day method, instagram.com/p/Dha-02AlysJ, all 15
+   slides viewed 2026-12-31.
+
+   From the cards: two full-body days a week, both days identical; six
+   patterns every time (squat, bend, push, pull, single leg, core); one
+   exercise per pattern, changed every month while the pattern stays; the
+   exercise options; squat 3x6, bend 3x10, single leg 3x8 per side, core
+   2-3 rounds to failure.
+   NOT on the cards: a dose for push and pull (3x8 here, the same default
+   the 6-Pattern Generator uses), how long to run it, which option goes in
+   which month, weights, the warm-up and the glute step-down.
+
+   Leg press needs a machine this app's home kit does not have, so its
+   months use a heel-elevated squat: also both legs together, quad-led and
+   without a bar on the back (Kandy's ask, 2026-12-31). It is this app's
+   pick, not the cards'. Weighted crunch is in, also at her ask.
+   ===================================================================== */
+(function () {
+  if (SYN_PLANS.some(function (p) { return p.id === "two-day-six-patterns-24w"; })) return;
+
+  SYN_TIPS.syn_weighted_crunch = { title: "Weighted Crunch",
+    body: "PLAIN ENGLISH: A crunch holding a light weight on your chest. HOW TO DO IT: Lie on your back, knees bent, feet flat. Hold a light dumbbell or plate against your upper chest with both hands. Breathe out, draw the belly in, and curl your shoulder blades off the floor. Pause, then lower slowly. Low back stays down. Cues: Small range, this is not a sit-up; Chin off the chest; Exhale on the way up; Start with no weight and add it once the belly stays flat. STOP SIGN: if a ridge or dome shows down the middle of your belly, the move is too much today. Drop the weight, and if it still domes, do dead bugs instead." };
+
+  var WARM = [
+    { key: "jumprope", name: "Jump Rope or Brisk March", sets: 1, sec: 120, needs: "bodyweight", scheme: "warm-up · 2 min easy · KNEE HURTING: brisk march in place" },
+    { key: "wuleg", name: "Leg Swings", sets: 1, reps: 10, side: true, needs: "bodyweight", scheme: "warm-up · 10 per side, front-to-back, hold something" },
+    { key: "wuhip", name: "Hip Circles", sets: 1, reps: 10, needs: "bodyweight", scheme: "warm-up · 10 each direction" },
+    { key: "wuarm", name: "Arm Circles", sets: 1, reps: 10, needs: "bodyweight", scheme: "warm-up · 10 each direction, big and slow" }
+  ];
+  function mv(key, name, needs, sets, reps, scheme, side) {
+    var e = { key: key, name: name, sets: sets, reps: reps, needs: needs, scheme: scheme };
+    if (side) e.side = true;
+    return e;
+  }
+  var SQ = "Squat · 6 reps · Quads/Glutes · ", BD = "Bend · 10 reps · Glutes/Hamstrings · ",
+      PS = "Push · 8 reps · ", PL = "Pull · 8 reps · ", SL = "Single leg · 8 per side · Quads/Glutes · ";
+  var M = {
+    box:      mv("gen_box-squat", "Box Squat", "gym", 3, 6, SQ + "sit back to the box, pause, stand · KNEE HURTING: higher box, lighter"),
+    goblet:   mv("syn_goblet_squats", "Goblet Squat", "dumbbells", 3, 6, SQ + "one dumbbell at the chest · KNEE HURTING: squat to a knee-height box"),
+    back:     mv("syn_squats", "Back Squat", "gym", 3, 6, SQ + "brace before every rep · KNEE HURTING: box squat to a knee-height box, lighter"),
+    heel:     mv("wu_heel_elevated_squat", "Heel-Elevated Squat", "dumbbells", 3, 6, SQ + "stands in for the leg press · heels on a plate, chest tall, dumbbell in each hand · AT A GYM: leg press, 3 × 6 · KNEE HURTING: heels flat, squat to a knee-height box"),
+    bridge:   mv("wu_db_glute_bridge", "Dumbbell Glute Bridge", "dumbbells", 3, 10, BD + "dumbbell across the hips, 2s squeeze at the top"),
+    thrust:   mv("syn_barbell_hip_thrust", "Barbell Hip Thrust", "gym", 3, 10, BD + "upper back on the bench, 1s squeeze · NO BAR ON THE LAP: tap ⇄ for the long-band hip thrust"),
+    dead:     mv("syn_deadlift", "Deadlift", "gym", 3, 10, BD + "flat back, bar close · end the set if your back starts to round"),
+    incline:  mv("syn_incline_dumbbell_press", "Incline Dumbbell Bench Press", "dumbbells", 3, 8, PS + "Upper Chest/Shoulders/Triceps · low incline, elbows about 45°"),
+    bench:    mv("syn_bench_press", "Bench Press", "gym", 3, 8, PS + "Chest/Triceps · use the safeties or a spotter"),
+    ohp:      mv("syn_overhead_press", "Overhead Press", "gym", 3, 8, PS + "Shoulders/Triceps · ribs down, squeeze the glutes"),
+    dbrow:    mv("syn_single_arm_dumbbell_row", "Single-Arm Dumbbell Row", "dumbbells", 3, 8, PL + "each side · Lats/Back/Biceps · hand on the bench, pull to the hip", true),
+    bbrow:    mv("syn_barbell_rows", "Bent-Over Row", "gym", 3, 8, PL + "Back/Lats/Biceps · hinge, flat back, pull to the lower ribs"),
+    pulldown: mv("sa_lat_pulldown", "Lat Pulldown", "bodyweight", 3, 8, PL + "Lats/Back/Biceps · NO MACHINE: kneeling band pulldown, #2 or #3 band looped over the pull-up bar"),
+    lunge:    mv("syn_reverse_lunges", "Reverse Lunge", "dumbbells", 3, 8, SL + "step back, front heel stays down · KNEE HURTING: split squat, shorter range", true),
+    step:     mv("stepup", "Step-Up", "dumbbells", 3, 8, SL + "box at or below knee height, drive through the top heel · KNEE HURTING: 6-8 inch step", true),
+    bug:      mv("syn_dead_bug", "Dead Bug", "bodyweight", 3, 10, "Core · to failure · Core/Obliques · 10 per side is a marker, not a cap · the set ends when the low back lifts, the belly domes or you hold your breath", true),
+    crunch:   mv("syn_weighted_crunch", "Weighted Crunch", "dumbbells", 3, 10, "Core · to failure · Abs · light weight on the chest, 10 is a marker, not a cap · BELLY DOMES: drop the weight, and if it still domes do dead bugs instead"),
+    carry:    mv("sims_farmer_carry", "Farmer's Carry", "dumbbells", 3, 40, "Core · to failure · Core/Grip · 40 steps is a marker, not a cap · the set ends when your posture or grip goes")
+  };
+  var DOWN = mv("syn_controlled_glute_step_down", "Controlled Glute Step Down", "bodyweight", 2, 8, "Extra, not on the cards · 8 per side · Glutes/Quads · low step, 3s down, light heel tap", true);
+
+  /* squat, bend, push, pull, single leg, core: no pattern repeats its
+     exercise two months running */
+  var MONTHS = [
+    ["box", "bridge", "incline", "dbrow", "lunge", "bug"],
+    ["goblet", "thrust", "bench", "bbrow", "step", "carry"],
+    ["heel", "dead", "ohp", "pulldown", "lunge", "crunch"],
+    ["back", "thrust", "bench", "dbrow", "step", "bug"],
+    ["box", "bridge", "incline", "bbrow", "lunge", "carry"],
+    ["heel", "dead", "ohp", "pulldown", "step", "crunch"]
+  ];
+  var CARD = [
+    ["Learn the six", "Start light. The box gives the squat a fixed depth, and the bridge teaches the hips to do the bending work before the bar comes in."],
+    ["New exercises, same patterns", "The box squat becomes a goblet squat, the cards' own example of a monthly change. Hip thrust, bench, bent-over row, step-up and carry are new too."],
+    ["Deadlift month", "Heel-elevated squats stand in for the leg press, so the deadlift is the only heavy barbell work for your back. Leave the weight where 10 clean deadlifts are certain. Start weighted crunches with little or no weight."],
+    ["Back squat month", "The bar goes on your back for the first time, so start light and take the full rest. Hip thrust, bench and step-up pick up from Month 2."],
+    ["Back to the box", "Box squat, bridge and incline press return at the weights you left them. Compare them with Month 1."],
+    ["Finish strong", "Heel-elevated squat, deadlift and weighted crunch again. When it ends, keep going from Month 1 with your new weights, or list your own six."]
+  ];
+
+  var days = [], guideDays = {}, monthItems = [];
+  MONTHS.forEach(function (ids, m) {
+    var title = "Month " + (m + 1) + " · Six Patterns";
+    guideDays[title] = { kicker: "Today", title: CARD[m][0], body: CARD[m][1] };
+    monthItems.push({ title: "Month " + (m + 1) + " · weeks " + (m * 4 + 1) + "-" + (m * 4 + 4),
+      body: ids.map(function (id) { return M[id].name; }).join(" · ") + "." });
+    for (var w = 1; w <= 4; w++) for (var d = 1; d <= 2; d++) {
+      var core = w <= 2 ? 2 : 3;
+      days.push({
+        title: title,
+        focus: "Week " + (m * 4 + w) + " of 24 · Day " + d + " of 2" + (d === 2 ? " (same workout as Day 1)" : "") + " · all six patterns, " + core + " core rounds",
+        exercises: WARM.concat(ids.map(function (id) {
+          return Object.assign({}, M[id], id === "bug" || id === "carry" || id === "crunch" ? { sets: core } : {});
+        }), [DOWN])
+      });
+    }
+  });
+
+  SYN_PLANS.push({
+    id: "two-day-six-patterns-24w",
+    name: "2 Days 4 Gains",
+    desc: "6 months · 2 full-body days a week · 6 patterns · new exercises every month",
+    kneeSafe: false,
+    guide: {
+      blurb: "Two full-body sessions a week for 24 weeks, from the Instagram cards on strength coach Billy Holman's method. Every session covers squat, bend, push, pull, single leg and core with one exercise each. Both days of the week are the same workout. Every four weeks the exercises change and the patterns stay.",
+      rotate: [
+        { kicker: "The week", title: "Any two days", body: "Pick two days that suit your schedule, with at least a day between them if you can. Day 1 and Day 2 are identical, so there is nothing to swap or catch up." },
+        { kicker: "The month", title: "Eight sessions, then change", body: "You repeat the same six exercises eight times, long enough to add weight, then each pattern gets a new exercise." },
+        { kicker: "Weights", title: "Start light, then earn it", body: "Starting weights come from your Setup lifts and are set light on purpose. Hit the target on every set and the weight goes up next session. Miss and it holds. Lower it yourself if a start feels heavy." },
+        { kicker: "Core", title: "Failure means form failure", body: "Core is the only pattern taken to failure. Stop when the low back lifts, a ridge or dome shows down the middle of your belly, your posture goes or you hold your breath." },
+        { kicker: "Knee hurting?", title: "Use the KNEE HURTING line", body: "The squats, lunges and step-ups each list a gentler version for days the knee complains." }
+      ],
+      after: [
+        { kicker: "Next session", title: "Same six again", body: "Unless this was the eighth session of the month, next time is the same workout. Any lift where you hit every set will show a heavier weight." }
+      ],
+      days: guideDays,
+      groups: [
+        { title: "The six months", icon: "🗓️", tone: "cycle", items: monthItems },
+        { title: "Sets and reps", icon: "🧩", tone: "cycle", items: [
+          { title: "From the cards", body: "Squat 3 × 6. Bend 3 × 10. Single leg 3 × 8 per side. Core 2 or 3 rounds to failure: 2 in the first two weeks of each month, 3 in the last two." },
+          { title: "Push and pull: this app's number", body: "The cards give no sets or reps for push and pull. 3 × 8 is this app's default, the same as the 6-Pattern Generator." }
+        ] },
+        { title: "The honest bits", icon: "📌", tone: "fuel", items: [
+          { title: "What this app added", body: "The six-month length, which exercise goes in which month, the starting weights, the warm-up, the knee options and the glute step-downs at the end." },
+          { title: "Leg press became a heel-elevated squat", body: "The cards list the leg press, which needs a machine. The heel-elevated squat is this app's closest match: both legs together, mostly quads, no bar on the back. It is not identical: you hold yourself up, so the weight will be much lighter, and the knees travel forward. At a gym, use the leg press, 3 × 6." },
+          { title: "Not medical advice", body: "The post itself says to start light and check with your doctor first if you are new to lifting or have an injury. Stop any movement that causes sharp or joint pain." }
+        ] }
+      ],
+      sources: "@holistichealthplanet on Instagram, carousel on strength coach Billy Holman's two-day method, instagram.com/p/Dha-02AlysJ, all 15 slides viewed 2026-12-31: the two identical days, the six patterns, the exercise options, the monthly change, and the sets and reps for squat, bend, single leg and core. The studies quoted on the slides were not checked and are not used here. Everything else is this app's."
+    },
+    days: days
+  });
+})();
