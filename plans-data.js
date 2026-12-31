@@ -9212,3 +9212,122 @@ var SR_MOVES = (function () {
   VW.guide.sources += credit;
   GB.guide.sources += credit;
 })();
+
+/* =====================================================================
+   YOGA FLEXIBILITY · 30 MIN (Kandy, 2026-12-31)
+
+   Ten moves from the Instagram carousel "30-Minute Yoga Flexibility
+   Routine" (@yogadailypractice with @yasamanyoga,
+   instagram.com/p/DhaGMrVCMxW, one move per slide, all 10 slides viewed).
+
+   Theirs: the ten moves, their names, the order, 10x of each and the
+   30-minute label. NOT theirs: the How-to wording, written from watching
+   the clips, and the easier / knee lines. The slides say "10x" without
+   saying per side or total. This app reads it as 10 per side for the moves
+   that stay on one side, and 10 in total for the ones that alternate or
+   use both legs together. Only the first line of the caption was visible.
+
+   The post is stretching only, so the session adds what a complete workout
+   needs (Kandy's ask, 2026-12-31): a warm-up, two sets each of single leg,
+   hinge, push, pull and core, and a cool-down. All of that is this app's.
+
+   Same shape as YOGA LEGS. The four flowing moves carry a `gen` and go in
+   the Random Generator; the six kneeling stretches stay out of a random
+   strength draw, and none is a 6-Pattern pick.
+   ===================================================================== */
+var YF_MOVES = (function () {
+  var POST = "https://www.instagram.com/p/DhaGMrVCMxW/?img_index=";
+  var SLOW = " Move slowly and breathe the whole time; a stretch is right, a sharp pain or a pinch means back off.";
+  var SRC = " FROM: Yoga Daily Practice's 30-minute flexibility routine (Instagram).";
+  var PAD = "KNEE HURTING: fold the mat or a blanket under the down knee, and keep the front knee behind the toes. If kneeling still hurts, skip this one.";
+  return [
+    { key: "yf_lizard_down_dog", name: "Lizard to Down Dog", link: POST + 1,
+      gen: { cat: "full-body", kind: "creative", diff: "medium", sets: 2, scheme: "10, alternating sides", reps: 10, mins: 4, muscles: ["hips", "hamstrings", "shoulders"], equip: ["mat"] },
+      body: "PLAIN ENGLISH: Stepping one foot up beside your hands into a long, low lunge, then pushing back to an upside-down V, one side after the other. HOW: Start in down dog: hands and feet on the mat, hips high. Step one foot forward to the outside of that hand and let the hips sink, back leg long, chest forward. Push through the hands, step the foot back and lift the hips to down dog. Next rep, other foot. Cues: Front foot flat, outside the hand; Look forward in the lunge, between your arms in down dog; Knees can stay a little bent in down dog. EASIER: lower the back knee in the lunge, or hands on yoga blocks. KNEE HURTING: take a shorter step so the front knee bends less." + SLOW + SRC },
+    { key: "yf_down_dog_malasana", name: "Down Dog to Malasana", link: POST + 2,
+      gen: { cat: "full-body", kind: "creative", diff: "medium", sets: 2, scheme: "10 slow", reps: 10, mins: 4, muscles: ["hips", "calves", "shoulders"], equip: ["mat"] },
+      body: "PLAIN ENGLISH: From an upside-down V, bringing both feet up to your hands and sitting into a deep squat (malasana), then going back again. In the clip she hops both feet. HOW: Start in down dog. Bend your knees, look forward and hop or step both feet up to your hands. Sink the hips into a deep squat with the hands still down and lift the chest. Put your weight back in your hands and hop or step back to down dog. Cues: Land softly; Knees point the same way as the toes; Chest lifts in the squat. EASIER: step one foot at a time, and let the heels lift in the squat or rest them on a rolled towel. KNEE HURTING: step instead of hopping and stay high in the squat, or do Lizard to Down Dog." + SLOW + SRC },
+    { key: "yf_down_dog_malasana_var", name: "Down Dog to Malasana (Variation)", link: POST + 3,
+      gen: { cat: "full-body", kind: "creative", diff: "easy", sets: 2, scheme: "10 slow", reps: 10, mins: 3, muscles: ["shoulders", "calves", "back"], equip: ["mat"] },
+      body: "PLAIN ENGLISH: The gentler version: hands and feet stay where they are while you bend the knees and sit the hips back toward your heels, then press back up. HOW: Start in down dog. Keeping the hands planted and the arms long, bend both knees and draw your hips back and down toward your heels. Feel the stretch through the shoulders and back. Press through the feet to lift the hips back up to down dog. Cues: Hands do not move; Arms stay long, head between them; Knees hover, they do not touch the mat. EASIER: a smaller bend, or hands on a sturdy chair seat against a wall. KNEE HURTING: bend only a little and keep the hips high." + SLOW + SRC },
+    { key: "yf_baby_warrior", name: "Baby Warrior", link: POST + 4,
+      body: "PLAIN ENGLISH: A half-kneel with the front foot out to the SIDE, gliding your hips toward that foot and back. It opens the inner thighs and hips. HOW: Kneel tall. Step one foot straight out to the side, toes and knee pointing that way. One hand on the hip, the other on the raised thigh. Keeping your chest tall and facing forward, glide the hips sideways toward the front foot until the knee is over the ankle, then glide back. Finish the reps, then switch sides. Cues: Chest stays tall; Knee points the same way as the toes; Glide, do not bounce. EASIER: a smaller glide, or a hand on a chair. " + PAD + SLOW + SRC },
+    { key: "yf_baby_warrior_1", name: "Baby Warrior (Variation 1)", link: POST + 5,
+      body: "PLAIN ENGLISH: The same glide with the front foot moved partway toward the front, so the stretch lands in a different part of the hip. HOW: From Baby Warrior, bring the front foot in a little so it points diagonally, closer to the side than to the front. Hand on the hip, hand on the thigh. Glide the hips toward that foot until the knee is over the ankle, then glide back. Finish the reps, then switch sides. Cues: Move in the direction the toes point; Chest tall; Heel stays down. EASIER: a smaller glide, or a hand on a chair. " + PAD + SLOW + SRC },
+    { key: "yf_baby_warrior_2", name: "Baby Warrior (Variation 2)", link: POST + 6,
+      body: "PLAIN ENGLISH: The same glide again with the front foot closer to straight ahead. HOW: From Variation 1, bring the front foot in again so it points diagonally, closer to the front than to the side. Hand on the hip, hand on the thigh. Sink the hips forward toward that foot, then glide back. Finish the reps, then switch sides. Cues: Move in the direction the toes point; Chest tall; Heel stays down. EASIER: a smaller glide, or a hand on a chair. " + PAD + SLOW + SRC },
+    { key: "yf_lizard_stretch", name: "Lizard Stretch", link: POST + 7,
+      body: "PLAIN ENGLISH: A low lunge with the back knee down, letting the front knee open out to the side and come back. It stretches the hip and inner thigh of the front leg and the front of the back hip. HOW: From hands and knees, step one foot forward to the outside of your hands, back knee down and well behind you. Keep the inside hand on the mat. Put the other hand on the front thigh and gently guide the knee outward as your chest turns that way, then let it come back in. Finish the reps, then switch sides. Cues: Guide the knee, do not push it; The foot may roll toward its outer edge; Hips stay low and heavy. EASIER: hand on a yoga block, or a smaller opening. KNEE HURTING: keep the front foot flat and the knee over the toes, do not open it, and pad the down knee." + SLOW + SRC },
+    { key: "yf_lizard_half_split", name: "Lizard to Half Split", link: POST + 8,
+      body: "PLAIN ENGLISH: Rocking between a low lunge and a straight-leg hamstring stretch. HOW: Start in the low lunge: front foot forward, back knee down, hands on the mat. Shift your hips back over the back knee as the front leg straightens and the toes lift, folding over it with a long back. Bend the front knee and come forward into the lunge again. Finish the reps, then switch sides. Cues: Hips go back over the knee, not down to the heel; Long back, tip from the hips; The front knee can stay a little bent. EASIER: hands on yoga blocks. " + PAD + SLOW + SRC },
+    { key: "yf_low_lunge_pulses", name: "Low Lunge Pulses", link: POST + 9,
+      body: "PLAIN ENGLISH: A half-kneel with the front foot straight ahead, sinking the hips forward and easing back to stretch the front of the back hip. HOW: Kneel with one foot flat in front, back knee down. One hand on the hip, the other on the front thigh. Tuck the tailbone a little, sink the hips forward and down, then ease back. Finish the reps, then switch sides. Cues: Squeeze the back glute; Chest tall, low back does not arch; Small, smooth pulses. EASIER: a smaller sink, or a hand on a chair. " + PAD + SLOW + SRC },
+    { key: "yf_9090_malasana", name: "90/90 to Malasana", link: POST + 10,
+      gen: { cat: "legs", kind: "creative", diff: "hard", sets: 2, scheme: "10, alternating sides", reps: 10, mins: 4, muscles: ["hips", "glutes", "quads"], equip: ["mat"] },
+      body: "PLAIN ENGLISH: From sitting with both knees dropped to one side, swinging through the middle, lifting into a wide squat, then sitting back down and dropping the knees the other way. The hardest of the ten. HOW: Sit in 90/90: both knees bent, both dropped to one side, chest facing that way. Bring the knees up through the middle so both feet are flat and wide. Reach your arms forward, lean in and lift the hips off the floor into a wide squat. Sit back down slowly and drop the knees to the other side. Cues: Feet wide and flat before you lift; Lean forward first, then lift; Lower slowly, do not drop. EASIER: a hand on the floor behind you, or sit on a cushion or yoga block so you start higher. KNEE HURTING: stay on the floor and do 90/90 Hip Switches with no squat." + SLOW + SRC }
+  ];
+})();
+
+(function () {
+  YF_MOVES.forEach(function (m) { SYN_TIPS[m.key] = { title: m.name, body: m.body, link: m.link }; });
+  if (typeof GEN_EX === "undefined") return;
+  YF_MOVES.forEach(function (m) {
+    var g = m.gen; if (!g) return;
+    var id = m.key.replace(/_/g, "-");
+    if (GEN_EX.some(function (e) { return e.id === id; })) return;
+    GEN_EX.push({ id: id, name: m.name, equip: g.equip.slice(), muscles: g.muscles.slice(), kind: g.kind, cat: g.cat,
+      diff: g.diff, sets: g.sets, scheme: g.scheme, mins: g.mins, body: m.body, link: m.link, reps: g.reps });
+  });
+})();
+
+/* One session in both libraries it suits, same key in both. Pushed on, with
+   the pre-rolled months left as they were (changing a shipped day resets
+   its ticks). */
+(function () {
+  function ex(key, name, o) { return Object.assign({ key: key, name: name, needs: "bodyweight", sets: 1, reps: 10 }, o); }
+  var s = { key: "yoga_flex_30", title: "Yoga Flexibility + Strength", mins: "~45",
+    focus: "Yoga Daily Practice's ten-move flexibility routine, 10 of each: down dog, lizard, baby warrior, half split and deep squats. This app adds the warm-up, a short full-body strength block and the cool-down",
+    exercises: [
+      ex("syn_cat_cow_breath_led", "Cat-Cow (Breath-Led)", { reps: 8, scheme: "warm-up · 8 cycles · move with the breath" }),
+      ex("anklerock", "Knee-to-Wall Ankle Rocks", { side: true, scheme: "warm-up · 10 per side · heel stays down" }),
+      ex("yf_lizard_down_dog", "Lizard to Down Dog", { scheme: "10 total, alternating · Hips/Hamstrings · foot outside the hand, then push back · KNEE HURTING: shorter step" }),
+      ex("yf_down_dog_malasana", "Down Dog to Malasana", { scheme: "10 · Hips/Calves · hop or step both feet to your hands, sink, go back · KNEE HURTING: step, stay high" }),
+      ex("yf_down_dog_malasana_var", "Down Dog to Malasana (Variation)", { scheme: "10 · Shoulders/Back · hands and feet stay put, hips go toward the heels · KNEE HURTING: small bend" }),
+      ex("yf_baby_warrior", "Baby Warrior", { side: true, scheme: "10 per side · Hips/Inner thighs · front foot out to the SIDE, glide toward it · KNEE HURTING: pad the down knee" }),
+      ex("yf_baby_warrior_1", "Baby Warrior (Variation 1)", { side: true, scheme: "10 per side · Hips/Inner thighs · front foot diagonal, nearer the side · KNEE HURTING: pad the down knee" }),
+      ex("yf_baby_warrior_2", "Baby Warrior (Variation 2)", { side: true, scheme: "10 per side · Hips · front foot diagonal, nearer the front · KNEE HURTING: pad the down knee" }),
+      ex("yf_lizard_stretch", "Lizard Stretch", { side: true, scheme: "10 per side · Hips/Inner thighs · guide the front knee out, then back in · KNEE HURTING: foot flat, do not open the knee" }),
+      ex("yf_lizard_half_split", "Lizard to Half Split", { side: true, scheme: "10 per side · Hamstrings/Hips · hips back as the front leg straightens · KNEE HURTING: pad the down knee" }),
+      ex("yf_low_lunge_pulses", "Low Lunge Pulses", { side: true, scheme: "10 per side · Hip flexors · front foot straight ahead, squeeze the back glute · KNEE HURTING: pad the down knee" }),
+      ex("yf_9090_malasana", "90/90 to Malasana", { scheme: "10 total, alternating · Hips/Glutes · knees through the middle, then lift to a wide squat · KNEE HURTING: 90/90 switches, no squat" }),
+      ex("syn_controlled_glute_step_down", "Controlled Glute Step Down", { sets: 2, reps: 8, side: true, scheme: "strength · 8 per side · Glutes/Quads · low step, lower the free heel in 3s, knee tracks over the toes" }),
+      ex("wu_db_glute_bridge", "Dumbbell Glute Bridge", { sets: 2, needs: "dumbbells", scheme: "strength · 10 · Glutes/Hamstrings · dumbbell across the hips, 2s squeeze at the top" }),
+      ex("pushups", "Pushups", { sets: 2, reps: 8, scheme: "strength · 8 · Chest/Triceps · hands on a bench or counter if 8 is out of reach" }),
+      ex("syn_single_arm_dumbbell_row", "Single-Arm Dumbbell Row", { sets: 2, reps: 8, side: true, needs: "dumbbells", scheme: "strength · 8 per side · Lats/Back/Biceps · hand on the bench, pull to the hip" }),
+      ex("syn_dead_bug", "Dead Bug", { sets: 2, reps: 8, side: true, scheme: "strength · 8 per side · Core · low back stays down · BELLY DOMES: heel taps only, or stop" }),
+      ex("syn_child_s_pose_wide_knee", "Child's Pose (Wide Knee)", { reps: undefined, sec: 60, scheme: "cool-down · 60s · Back/Hips · slow breaths" })
+    ] };
+  var card = { kicker: "Today", title: "Stretch, then strength",
+    body: "Ten slow reps of the ten yoga moves, in order, then two sets of each strength move with a weight you could lift a few more times. The three baby warriors and the low lunge are one idea: the front foot starts out to the side and works its way round to straight ahead. Keep something soft under the down knee." };
+
+  var VW = VW_PLAN, GB = GB_PLAN;
+  function add(list) { if (!list.some(function (x) { return x.key === s.key; })) list.push(s); }
+  add(VW.sessions.mobility); add(GB.sessions.balance);
+  VW.guide.days["Mobility · " + s.title] = card;
+  GB.guide.days["Balance · " + s.title] = card;
+
+  /* keep both guides' counts and lists true */
+  var vm = VW.guide.groups[0].items[1];
+  vm.title = "Mobility (" + VW.sessions.mobility.length + ")";
+  vm.body = vm.body.replace("Deeper Strength · Hips & Spine.", "Deeper Strength · Hips & Spine, Yoga Flexibility + Strength.");
+  vm.body = vm.body.replace("15-35 minutes.", "15-45 minutes.");
+  VW.guide.blurb = VW.guide.blurb.replace("twenty-three mobility sessions", "twenty-four mobility sessions");
+  var gb = GB.guide.groups[0].items[3];
+  gb.title = gb.title.replace("library of eleven", "library of twelve");
+  gb.body = gb.body.replace("and Deeper Strength · Hips & Spine (Steph Rose).", "Deeper Strength · Hips & Spine (Steph Rose), and Yoga Flexibility + Strength (Yoga Daily Practice).");
+  var from = "; Yoga Flexibility + Strength is Yoga Daily Practice's 30-minute flexibility routine (Instagram) with this app's warm-up, strength block and cool-down.";
+  [VW.guide.groups[1].items[1], GB.guide.groups[1].items[2]].forEach(function (i) { i.body = i.body.replace(/\.$/, from); });
+  var credit = " Yoga Flexibility: the ten moves, their names, their order and the 10 reps are from Yoga Daily Practice (@yogadailypractice with @yasamanyoga), instagram.com/p/DhaGMrVCMxW, viewed 2026-12-31. The post does not say whether 10 is per side; per side for the one-sided moves is this app's reading, as are the warm-up, strength block, cool-down, knee options and How-to wording.";
+  VW.guide.sources += credit;
+  GB.guide.sources += credit;
+})();

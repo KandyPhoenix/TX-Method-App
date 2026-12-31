@@ -116,6 +116,10 @@ const MM_NAME_RULES = [
   /* Specific names first: several of these contain a word a broader rule
      below would grab ("Leg Curl" is not a biceps curl, "Pallof Press" is
      not a shoulder press, "Rotational Throw" contains "row"). */
+  /* yoga flexibility: "Lunge" would read as a quad strength move */
+  [/down dog/i,                                                      { p: ['hips', 'hamstrings'], s: ['shoulders'] }],
+  [/90\/90 to malasana/i,                                            { p: ['hips', 'glutes'], s: ['quads'] }],
+  [/baby warrior|lizard (stretch|to half)|low lunge pulse/i,         { p: ['hips'], s: ['hamstrings'] }],
   [/combat stance/i,                                                 { p: ['glutes', 'quads'], s: ['core'] }],
   [/shinbox/i,                                                       { p: ['glutes', 'hips'], s: ['core'] }],
   [/horse stance/i,                                                  { p: ['quads', 'glutes'], s: ['hips'] }],
@@ -465,6 +469,15 @@ const MM_ANATOMY = {
 
 /* First matching rule wins; p = the movers, s = the helpers. */
 const MM_SPECIFIC_RULES = [
+  /* yoga flexibility: the parts being opened, in the order they are felt */
+  [/lizard to down dog/i,                                 { p: ['hip_flex', 'hams'], s: ['gastroc', 'adductors', 'delt_a'] }],
+  [/down dog to malasana \(var/i,                         { p: ['lats', 'gastroc'], s: ['hams', 'erectors'] }],
+  [/down dog to malasana/i,                               { p: ['adductors', 'gastroc'], s: ['hams', 'soleus', 'delt_a'] }],
+  [/90\/90 to malasana/i,                                 { p: ['glute_max', 'adductors'], s: ['glute_med', 'quad_vl', 'quad_vm'] }],
+  [/baby warrior/i,                                       { p: ['adductors', 'hip_flex'], s: ['glute_med'] }],
+  [/lizard stretch/i,                                     { p: ['adductors', 'hip_flex'], s: ['glute_max'] }],
+  [/lizard to half split/i,                               { p: ['hams'], s: ['hip_flex', 'gastroc'] }],
+  [/low lunge pulse/i,                                    { p: ['hip_flex'], s: ['quad_rf'] }],
   [/wide[- ]?squat[- ]?heel[- ]?lift/i,                   { p: ['soleus', 'gastroc'], s: ['quad_vl', 'quad_vm', 'quad_rf', 'glute_max', 'adductors'] }],
   /* Deeper Strength, same reason: a Jefferson curl is not a biceps curl and
      a reverse Nordic is quads, not hamstrings (both app versions of each) */
