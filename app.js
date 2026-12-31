@@ -3697,7 +3697,7 @@ const SYN_LOAD = {
     kb_halo:                          { start: 10, type: 'db', prog: false },
     kb_clean_press:                   { src: 'press',    pct: 0.30, type: 'hand' },
   },
-  /* 2-Day Six Patterns: the same patterns and rep targets as the 6-Pattern
+  /* 2 Days 4 Gains: the same patterns and rep targets as the 6-Pattern
      Generator, so the same light starting ratios (3 reps in reserve; see the
      'pat6' note below). The carry runs to failure and gets a suggestion only.
      The pulldown (band at home), dead bug and step-down progress by reps. */

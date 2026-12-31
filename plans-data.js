@@ -8886,7 +8886,7 @@ var EM_MOVES = (function () {
 })();
 
 /* =====================================================================
-   2-Day Six Patterns · 6 Months (Kandy, 2026-12-31)
+   2 Days 4 Gains (Kandy, 2026-12-31)
 
    Source: @holistichealthplanet's Instagram carousel on strength coach
    Billy Holman's two-day method, instagram.com/p/Dha-02AlysJ, all 15
@@ -8986,8 +8986,8 @@ var EM_MOVES = (function () {
 
   SYN_PLANS.push({
     id: "two-day-six-patterns-24w",
-    name: "2-Day Six Patterns · 6 Months",
-    desc: "2 full-body days a week · 6 patterns · new exercises every month",
+    name: "2 Days 4 Gains",
+    desc: "6 months · 2 full-body days a week · 6 patterns · new exercises every month",
     kneeSafe: false,
     guide: {
       blurb: "Two full-body sessions a week for 24 weeks, from the Instagram cards on strength coach Billy Holman's method. Every session covers squat, bend, push, pull, single leg and core with one exercise each. Both days of the week are the same workout. Every four weeks the exercises change and the patterns stay.",
