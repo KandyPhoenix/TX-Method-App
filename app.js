@@ -10548,6 +10548,8 @@ const WHY_TEXT = {
 /* first match wins, so the specific rules sit above the broad ones;
    'skip' means no line (rest, meditation, sport drills, mixed circuits) */
 const WHY_PATTERNS = [
+  /* yoga flexibility: "Lunge" would read as single-leg strength */
+  ['mobility', /down dog to|lizard (stretch|to)|baby warrior|low lunge pulse|malasana/i],
   /* the reel combo: "Walk" would read as cardio and "Squat" would hide the calf work */
   ['squat', /wide.?squat.?walk/i],
   ['lowleg', /wide.?squat.?heel.?lift/i],
