@@ -9227,8 +9227,9 @@ var SR_MOVES = (function () {
    that stay on one side, and 10 in total for the ones that alternate or
    use both legs together. Only the first line of the caption was visible.
 
-   The session is the post's moves only: no warm-up rows, no step-downs,
-   as in 2 Days 4 Gains (#134).
+   The post is stretching only, so the session adds what a complete workout
+   needs (Kandy's ask, 2026-12-31): a warm-up, two sets each of single leg,
+   hinge, push, pull and core, and a cool-down. All of that is this app's.
 
    Same shape as YOGA LEGS. The four flowing moves carry a `gen` and go in
    the Random Generator; the six kneeling stretches stay out of a random
@@ -9284,9 +9285,11 @@ var YF_MOVES = (function () {
    its ticks). */
 (function () {
   function ex(key, name, o) { return Object.assign({ key: key, name: name, needs: "bodyweight", sets: 1, reps: 10 }, o); }
-  var s = { key: "yoga_flex_30", title: "Yoga Flexibility · 30 Min", mins: "~30",
-    focus: "Yoga Daily Practice's ten-move flexibility routine, 10 of each: down dog, lizard, baby warrior, half split and deep squats, slow and bodyweight only",
+  var s = { key: "yoga_flex_30", title: "Yoga Flexibility + Strength", mins: "~45",
+    focus: "Yoga Daily Practice's ten-move flexibility routine, 10 of each: down dog, lizard, baby warrior, half split and deep squats. This app adds the warm-up, a short full-body strength block and the cool-down",
     exercises: [
+      ex("syn_cat_cow_breath_led", "Cat-Cow (Breath-Led)", { reps: 8, scheme: "warm-up · 8 cycles · move with the breath" }),
+      ex("anklerock", "Knee-to-Wall Ankle Rocks", { side: true, scheme: "warm-up · 10 per side · heel stays down" }),
       ex("yf_lizard_down_dog", "Lizard to Down Dog", { scheme: "10 total, alternating · Hips/Hamstrings · foot outside the hand, then push back · KNEE HURTING: shorter step" }),
       ex("yf_down_dog_malasana", "Down Dog to Malasana", { scheme: "10 · Hips/Calves · hop or step both feet to your hands, sink, go back · KNEE HURTING: step, stay high" }),
       ex("yf_down_dog_malasana_var", "Down Dog to Malasana (Variation)", { scheme: "10 · Shoulders/Back · hands and feet stay put, hips go toward the heels · KNEE HURTING: small bend" }),
@@ -9296,10 +9299,16 @@ var YF_MOVES = (function () {
       ex("yf_lizard_stretch", "Lizard Stretch", { side: true, scheme: "10 per side · Hips/Inner thighs · guide the front knee out, then back in · KNEE HURTING: foot flat, do not open the knee" }),
       ex("yf_lizard_half_split", "Lizard to Half Split", { side: true, scheme: "10 per side · Hamstrings/Hips · hips back as the front leg straightens · KNEE HURTING: pad the down knee" }),
       ex("yf_low_lunge_pulses", "Low Lunge Pulses", { side: true, scheme: "10 per side · Hip flexors · front foot straight ahead, squeeze the back glute · KNEE HURTING: pad the down knee" }),
-      ex("yf_9090_malasana", "90/90 to Malasana", { scheme: "10 total, alternating · Hips/Glutes · knees through the middle, then lift to a wide squat · KNEE HURTING: 90/90 switches, no squat" })
+      ex("yf_9090_malasana", "90/90 to Malasana", { scheme: "10 total, alternating · Hips/Glutes · knees through the middle, then lift to a wide squat · KNEE HURTING: 90/90 switches, no squat" }),
+      ex("syn_controlled_glute_step_down", "Controlled Glute Step Down", { sets: 2, reps: 8, side: true, scheme: "strength · 8 per side · Glutes/Quads · low step, lower the free heel in 3s, knee tracks over the toes" }),
+      ex("wu_db_glute_bridge", "Dumbbell Glute Bridge", { sets: 2, needs: "dumbbells", scheme: "strength · 10 · Glutes/Hamstrings · dumbbell across the hips, 2s squeeze at the top" }),
+      ex("pushups", "Pushups", { sets: 2, reps: 8, scheme: "strength · 8 · Chest/Triceps · hands on a bench or counter if 8 is out of reach" }),
+      ex("syn_single_arm_dumbbell_row", "Single-Arm Dumbbell Row", { sets: 2, reps: 8, side: true, needs: "dumbbells", scheme: "strength · 8 per side · Lats/Back/Biceps · hand on the bench, pull to the hip" }),
+      ex("syn_dead_bug", "Dead Bug", { sets: 2, reps: 8, side: true, scheme: "strength · 8 per side · Core · low back stays down · BELLY DOMES: heel taps only, or stop" }),
+      ex("syn_child_s_pose_wide_knee", "Child's Pose (Wide Knee)", { reps: undefined, sec: 60, scheme: "cool-down · 60s · Back/Hips · slow breaths" })
     ] };
-  var card = { kicker: "Today", title: "Ten moves, ten slow reps",
-    body: "Do them in order. The three baby warriors and the low lunge are one idea: the front foot starts out to the side and works its way round to straight ahead. Keep something soft under the down knee." };
+  var card = { kicker: "Today", title: "Stretch, then strength",
+    body: "Ten slow reps of the ten yoga moves, in order, then two sets of each strength move with a weight you could lift a few more times. The three baby warriors and the low lunge are one idea: the front foot starts out to the side and works its way round to straight ahead. Keep something soft under the down knee." };
 
   var VW = VW_PLAN, GB = GB_PLAN;
   function add(list) { if (!list.some(function (x) { return x.key === s.key; })) list.push(s); }
@@ -9310,14 +9319,15 @@ var YF_MOVES = (function () {
   /* keep both guides' counts and lists true */
   var vm = VW.guide.groups[0].items[1];
   vm.title = "Mobility (" + VW.sessions.mobility.length + ")";
-  vm.body = vm.body.replace("Deeper Strength · Hips & Spine.", "Deeper Strength · Hips & Spine, Yoga Flexibility · 30 Min.");
+  vm.body = vm.body.replace("Deeper Strength · Hips & Spine.", "Deeper Strength · Hips & Spine, Yoga Flexibility + Strength.");
+  vm.body = vm.body.replace("15-35 minutes.", "15-45 minutes.");
   VW.guide.blurb = VW.guide.blurb.replace("twenty-three mobility sessions", "twenty-four mobility sessions");
   var gb = GB.guide.groups[0].items[3];
   gb.title = gb.title.replace("library of eleven", "library of twelve");
-  gb.body = gb.body.replace("and Deeper Strength · Hips & Spine (Steph Rose).", "Deeper Strength · Hips & Spine (Steph Rose), and Yoga Flexibility · 30 Min (Yoga Daily Practice).");
-  var from = "; Yoga Flexibility is Yoga Daily Practice's 30-minute routine (Instagram).";
+  gb.body = gb.body.replace("and Deeper Strength · Hips & Spine (Steph Rose).", "Deeper Strength · Hips & Spine (Steph Rose), and Yoga Flexibility + Strength (Yoga Daily Practice).");
+  var from = "; Yoga Flexibility + Strength is Yoga Daily Practice's 30-minute flexibility routine (Instagram) with this app's warm-up, strength block and cool-down.";
   [VW.guide.groups[1].items[1], GB.guide.groups[1].items[2]].forEach(function (i) { i.body = i.body.replace(/\.$/, from); });
-  var credit = " Yoga Flexibility: the ten moves, their names, their order and the 10 reps are from Yoga Daily Practice (@yogadailypractice with @yasamanyoga), instagram.com/p/DhaGMrVCMxW, viewed 2026-12-31. The post does not say whether 10 is per side; per side for the one-sided moves is this app's reading, as are the knee options and the How-to wording.";
+  var credit = " Yoga Flexibility: the ten moves, their names, their order and the 10 reps are from Yoga Daily Practice (@yogadailypractice with @yasamanyoga), instagram.com/p/DhaGMrVCMxW, viewed 2026-12-31. The post does not say whether 10 is per side; per side for the one-sided moves is this app's reading, as are the warm-up, strength block, cool-down, knee options and How-to wording.";
   VW.guide.sources += credit;
   GB.guide.sources += credit;
 })();
