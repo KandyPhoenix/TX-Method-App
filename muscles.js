@@ -459,6 +459,7 @@ const MM_ANATOMY = {
 
 /* First matching rule wins; p = the movers, s = the helpers. */
 const MM_SPECIFIC_RULES = [
+  [/wide[- ]?squat[- ]?heel[- ]?lift/i,                   { p: ['soleus', 'gastroc'], s: ['quad_vl', 'quad_vm', 'quad_rf', 'glute_max', 'adductors'] }],
   /* yoga legs: each name holds a word a broader rule below would grab */
   [/lunge heel lift/i,                                    { p: ['quad_vm', 'quad_vl', 'gastroc'], s: ['soleus', 'glute_max'] }],
   [/hinge fold/i,                                         { p: ['quad_vl', 'quad_vm', 'glute_max', 'hams'], s: ['adductors', 'erectors'] }],
