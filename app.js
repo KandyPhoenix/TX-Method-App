@@ -3705,6 +3705,8 @@ const SYN_LOAD = {
     'gen_box-squat':                  { src: 'squat',    pct: 0.700, type: 'bar'  },
     syn_goblet_squats:                { src: 'squat',    pct: 0.25,  type: 'db'   },
     syn_squats:                       { src: 'squat',    pct: 0.778, type: 'bar'  },
+    wu_heel_elevated_squat:           { src: 'squat',    pct: 0.15,  type: 'hand' },   /* leg press stand-in; low, it is new to the knees */
+    syn_weighted_crunch:              { start: 5, type: 'db', prog: false },   /* to failure: a suggestion only */
     wu_db_glute_bridge:               { src: 'squat',    pct: 0.30,  type: 'db'   },
     syn_barbell_hip_thrust:           { src: 'squat',    pct: 0.667, type: 'bar'  },
     syn_deadlift:                     { src: 'deadlift', pct: 0.667, type: 'bar'  },
@@ -4968,6 +4970,7 @@ const FORM_VIDEOS = {
   carioca:                                        'R3__Q_SulyM',   // How To Do The CARIOCA EXERCISE | Exercise Demonstration Video and Guide — Live Lean TV Daily Exercises
   carryintervals:                                 'z7E_YU9P1jU',   // How to Perform the Farmer’s Carry — Dr. Carl Baird
   crosscrawl:                                     'Slw1dQrm4R4',   // Cross crawl March — SAPT Strength
+  syn_weighted_crunch:                            '9T4WQGlKCRk',   // the unweighted crunch clip below, for form
   crunches:                                       '9T4WQGlKCRk',   // How to Do Crunches Properly for Stronger Abs | Workout for Beginners | Abs — wearecult
   dbhinge:                                        'Ipi8_vz8_z0',   // Dumbbell Deadlift Technique – Perfect Form Video Tutorial Guide — Fit Father Project - Fitness For Busy Fathers
   dblunge:                                        'xrPteyQLGAo',   // How To Reverse Lunge — PureGym

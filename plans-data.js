@@ -8901,11 +8901,16 @@ var EM_MOVES = (function () {
    the 6-Pattern Generator uses), how long to run it, which option goes in
    which month, weights, the warm-up and the glute step-down.
 
-   Options left out: leg press (no machine in this app's home kit) and
-   weighted crunch (dead bug and the carry cover core).
+   Leg press needs a machine this app's home kit does not have, so its
+   months use a heel-elevated squat: also both legs together, quad-led and
+   without a bar on the back (Kandy's ask, 2026-12-31). It is this app's
+   pick, not the cards'. Weighted crunch is in, also at her ask.
    ===================================================================== */
 (function () {
   if (SYN_PLANS.some(function (p) { return p.id === "two-day-six-patterns-24w"; })) return;
+
+  SYN_TIPS.syn_weighted_crunch = { title: "Weighted Crunch",
+    body: "PLAIN ENGLISH: A crunch holding a light weight on your chest. HOW TO DO IT: Lie on your back, knees bent, feet flat. Hold a light dumbbell or plate against your upper chest with both hands. Breathe out, draw the belly in, and curl your shoulder blades off the floor. Pause, then lower slowly. Low back stays down. Cues: Small range, this is not a sit-up; Chin off the chest; Exhale on the way up; Start with no weight and add it once the belly stays flat. STOP SIGN: if a ridge or dome shows down the middle of your belly, the move is too much today. Drop the weight, and if it still domes, do dead bugs instead." };
 
   var WARM = [
     { key: "jumprope", name: "Jump Rope or Brisk March", sets: 1, sec: 120, needs: "bodyweight", scheme: "warm-up · 2 min easy · KNEE HURTING: brisk march in place" },
@@ -8924,6 +8929,7 @@ var EM_MOVES = (function () {
     box:      mv("gen_box-squat", "Box Squat", "gym", 3, 6, SQ + "sit back to the box, pause, stand · KNEE HURTING: higher box, lighter"),
     goblet:   mv("syn_goblet_squats", "Goblet Squat", "dumbbells", 3, 6, SQ + "one dumbbell at the chest · KNEE HURTING: squat to a knee-height box"),
     back:     mv("syn_squats", "Back Squat", "gym", 3, 6, SQ + "brace before every rep · KNEE HURTING: box squat to a knee-height box, lighter"),
+    heel:     mv("wu_heel_elevated_squat", "Heel-Elevated Squat", "dumbbells", 3, 6, SQ + "stands in for the leg press · heels on a plate, chest tall, dumbbell in each hand · AT A GYM: leg press, 3 × 6 · KNEE HURTING: heels flat, squat to a knee-height box"),
     bridge:   mv("wu_db_glute_bridge", "Dumbbell Glute Bridge", "dumbbells", 3, 10, BD + "dumbbell across the hips, 2s squeeze at the top"),
     thrust:   mv("syn_barbell_hip_thrust", "Barbell Hip Thrust", "gym", 3, 10, BD + "upper back on the bench, 1s squeeze · NO BAR ON THE LAP: tap ⇄ for the long-band hip thrust"),
     dead:     mv("syn_deadlift", "Deadlift", "gym", 3, 10, BD + "flat back, bar close · end the set if your back starts to round"),
@@ -8936,6 +8942,7 @@ var EM_MOVES = (function () {
     lunge:    mv("syn_reverse_lunges", "Reverse Lunge", "dumbbells", 3, 8, SL + "step back, front heel stays down · KNEE HURTING: split squat, shorter range", true),
     step:     mv("stepup", "Step-Up", "dumbbells", 3, 8, SL + "box at or below knee height, drive through the top heel · KNEE HURTING: 6-8 inch step", true),
     bug:      mv("syn_dead_bug", "Dead Bug", "bodyweight", 3, 10, "Core · to failure · Core/Obliques · 10 per side is a marker, not a cap · the set ends when the low back lifts, the belly domes or you hold your breath", true),
+    crunch:   mv("syn_weighted_crunch", "Weighted Crunch", "dumbbells", 3, 10, "Core · to failure · Abs · light weight on the chest, 10 is a marker, not a cap · BELLY DOMES: drop the weight, and if it still domes do dead bugs instead"),
     carry:    mv("sims_farmer_carry", "Farmer's Carry", "dumbbells", 3, 40, "Core · to failure · Core/Grip · 40 steps is a marker, not a cap · the set ends when your posture or grip goes")
   };
   var DOWN = mv("syn_controlled_glute_step_down", "Controlled Glute Step Down", "bodyweight", 2, 8, "Extra, not on the cards · 8 per side · Glutes/Quads · low step, 3s down, light heel tap", true);
@@ -8945,18 +8952,18 @@ var EM_MOVES = (function () {
   var MONTHS = [
     ["box", "bridge", "incline", "dbrow", "lunge", "bug"],
     ["goblet", "thrust", "bench", "bbrow", "step", "carry"],
-    ["back", "dead", "ohp", "pulldown", "lunge", "bug"],
-    ["goblet", "thrust", "bench", "dbrow", "step", "carry"],
-    ["box", "bridge", "incline", "bbrow", "lunge", "bug"],
-    ["back", "dead", "ohp", "pulldown", "step", "carry"]
+    ["heel", "dead", "ohp", "pulldown", "lunge", "crunch"],
+    ["back", "thrust", "bench", "dbrow", "step", "bug"],
+    ["box", "bridge", "incline", "bbrow", "lunge", "carry"],
+    ["heel", "dead", "ohp", "pulldown", "step", "crunch"]
   ];
   var CARD = [
     ["Learn the six", "Start light. The box gives the squat a fixed depth, and the bridge teaches the hips to do the bending work before the bar comes in."],
     ["New exercises, same patterns", "The box squat becomes a goblet squat, the cards' own example of a monthly change. Hip thrust, bench, bent-over row, step-up and carry are new too."],
-    ["Barbell month", "Back squat and deadlift are in the same session, so take the full rest between sets and leave the weight where 10 clean deadlifts are certain."],
-    ["Second time round", "Goblet squat, hip thrust, bench, step-up and carry pick up from the weights you finished Month 2 with. The row goes back to one arm."],
+    ["Deadlift month", "Heel-elevated squats stand in for the leg press, so the deadlift is the only heavy barbell work for your back. Leave the weight where 10 clean deadlifts are certain. Start weighted crunches with little or no weight."],
+    ["Back squat month", "The bar goes on your back for the first time, so start light and take the full rest. Hip thrust, bench and step-up pick up from Month 2."],
     ["Back to the box", "Box squat, bridge and incline press return at the weights you left them. Compare them with Month 1."],
-    ["Finish strong", "Back squat and deadlift again. When it ends, keep going from Month 1 with your new weights, or list your own six."]
+    ["Finish strong", "Heel-elevated squat, deadlift and weighted crunch again. When it ends, keep going from Month 1 with your new weights, or list your own six."]
   ];
 
   var days = [], guideDays = {}, monthItems = [];
@@ -8971,7 +8978,7 @@ var EM_MOVES = (function () {
         title: title,
         focus: "Week " + (m * 4 + w) + " of 24 · Day " + d + " of 2" + (d === 2 ? " (same workout as Day 1)" : "") + " · all six patterns, " + core + " core rounds",
         exercises: WARM.concat(ids.map(function (id) {
-          return Object.assign({}, M[id], id === "bug" || id === "carry" ? { sets: core } : {});
+          return Object.assign({}, M[id], id === "bug" || id === "carry" || id === "crunch" ? { sets: core } : {});
         }), [DOWN])
       });
     }
@@ -8988,7 +8995,7 @@ var EM_MOVES = (function () {
         { kicker: "The week", title: "Any two days", body: "Pick two days that suit your schedule, with at least a day between them if you can. Day 1 and Day 2 are identical, so there is nothing to swap or catch up." },
         { kicker: "The month", title: "Eight sessions, then change", body: "You repeat the same six exercises eight times, long enough to add weight, then each pattern gets a new exercise." },
         { kicker: "Weights", title: "Start light, then earn it", body: "Starting weights come from your Setup lifts and are set light on purpose. Hit the target on every set and the weight goes up next session. Miss and it holds. Lower it yourself if a start feels heavy." },
-        { kicker: "Core", title: "Failure means form failure", body: "Core is the only pattern taken to failure. Stop when the low back lifts, the belly domes, your posture goes or you hold your breath." },
+        { kicker: "Core", title: "Failure means form failure", body: "Core is the only pattern taken to failure. Stop when the low back lifts, a ridge or dome shows down the middle of your belly, your posture goes or you hold your breath." },
         { kicker: "Knee hurting?", title: "Use the KNEE HURTING line", body: "The squats, lunges and step-ups each list a gentler version for days the knee complains." }
       ],
       after: [
@@ -9003,7 +9010,7 @@ var EM_MOVES = (function () {
         ] },
         { title: "The honest bits", icon: "📌", tone: "fuel", items: [
           { title: "What this app added", body: "The six-month length, which exercise goes in which month, the starting weights, the warm-up, the knee options and the glute step-downs at the end." },
-          { title: "What was left out", body: "Leg press, because it needs a machine; at a gym you can use it for any squat month, 3 × 6. Weighted crunch, because dead bugs and carries cover core." },
+          { title: "Leg press became a heel-elevated squat", body: "The cards list the leg press, which needs a machine. The heel-elevated squat is this app's closest match: both legs together, mostly quads, no bar on the back. It is not identical: you hold yourself up, so the weight will be much lighter, and the knees travel forward. At a gym, use the leg press, 3 × 6." },
           { title: "Not medical advice", body: "The post itself says to start light and check with your doctor first if you are new to lifting or have an injury. Stop any movement that causes sharp or joint pain." }
         ] }
       ],
