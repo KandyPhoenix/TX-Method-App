@@ -465,6 +465,7 @@ const MM_ANATOMY = {
 
 /* First matching rule wins; p = the movers, s = the helpers. */
 const MM_SPECIFIC_RULES = [
+  [/wide[- ]?squat[- ]?heel[- ]?lift/i,                   { p: ['soleus', 'gastroc'], s: ['quad_vl', 'quad_vm', 'quad_rf', 'glute_max', 'adductors'] }],
   /* Deeper Strength, same reason: a Jefferson curl is not a biceps curl and
      a reverse Nordic is quads, not hamstrings (both app versions of each) */
   [/jefferson/i,                                          { p: ['erectors', 'hams'], s: ['multifidus'] }],
