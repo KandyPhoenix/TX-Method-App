@@ -1,5 +1,5 @@
-const CACHE = 'tx-method-v209';
-const ASSETS = ['./', 'index.html', 'app.js?v=209', 'generator-data.js?v=209', 'plans-data.js?v=209', 'muscles.js?v=209', 'styles.css?v=209', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'tx-method-v210';
+const ASSETS = ['./', 'index.html', 'app.js?v=210', 'generator-data.js?v=210', 'plans-data.js?v=210', 'muscles.js?v=210', 'styles.css?v=210', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));

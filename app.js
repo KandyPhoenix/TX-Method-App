@@ -3742,12 +3742,11 @@ const SYN_LOAD = {
   /* 2 Days 4 Gains: the same patterns and rep targets as the 6-Pattern
      Generator, so the same light starting ratios (3 reps in reserve; see the
      'pat6' note below). The carry runs to failure and gets a suggestion only.
-     The pulldown (band at home), dead bug and step-down progress by reps. */
+     The pulldown (band at home) and dead bug progress by reps. */
   'syn-two-day-six-patterns-24w': {
     'gen_box-squat':                  { src: 'squat',    pct: 0.700, type: 'bar'  },
     syn_goblet_squats:                { src: 'squat',    pct: 0.25,  type: 'db'   },
     syn_squats:                       { src: 'squat',    pct: 0.778, type: 'bar'  },
-    wu_heel_elevated_squat:           { src: 'squat',    pct: 0.15,  type: 'hand' },   /* leg press stand-in; low, it is new to the knees */
     syn_weighted_crunch:              { start: 5, type: 'db', prog: false },   /* to failure: a suggestion only */
     wu_db_glute_bridge:               { src: 'squat',    pct: 0.30,  type: 'db'   },
     syn_barbell_hip_thrust:           { src: 'squat',    pct: 0.667, type: 'bar'  },
