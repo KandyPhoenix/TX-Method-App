@@ -2027,7 +2027,52 @@ function guideCardsFor(dayNum, dayTitle) {
 
 function isDayProgram() { return !!DAY_PROGRAMS[S.program]; }
 function pcfg()   { return DAY_PROGRAMS[S.program] || DAY_PROGRAMS.prep30; }
-function pdata()  { return footprintPlan(pcfg().data); }
+function pdata()  { return extraPlan(footprintPlan(pcfg().data)); }
+
+/* ---- optional finisher (Kandy, 2026-12-31) ----
+   A plan may carry `extra`: one exercise offered at the end of every
+   workout, off until asked for. The switch is stored per day number and
+   carries forward: on at day 5 means day 5 onward, off at day 9 means day 9
+   onward. Days before the switch keep their list, so a finished day never
+   turns unfinished. Added after footprintPlan so glutes-first cannot move
+   it off the end. */
+function planExtra() {
+  if (typeof SYN_PLANS === 'undefined' || String(S.program).indexOf('syn-') !== 0) return null;
+  const p = SYN_PLANS.find(x => 'syn-' + x.id === S.program);
+  return (p && p.extra) || null;
+}
+function extraOn(dayNum) {
+  const m = pstate().extraFrom || {};
+  let at = 0;
+  Object.keys(m).forEach(k => { if (+k <= dayNum && +k > at) at = +k; });
+  return at > 0 && !!m[at];
+}
+const extraCache = new WeakMap();
+function extraPlan(days) {
+  const ex = planExtra(), m = ex && pstate().extraFrom;
+  if (!m || !Array.isArray(days)) return days;
+  const k = S.program + JSON.stringify(m), hit = extraCache.get(days);
+  if (hit && hit.k === k) return hit.v;
+  const v = days.map((d, i) => !extraOn(i + 1) || d.rest || d.exercises.some(e => e.key === ex.key) ? d
+    : Object.assign({}, d, { exercises: d.exercises.concat([ex]) }));
+  extraCache.set(days, { k, v });
+  return v;
+}
+function toggleExtra(dayNum) {
+  const st = pstate(), ex = planExtra(); if (!ex) return;
+  const on = !extraOn(dayNum);
+  if (!st.extraFrom) st.extraFrom = {};
+  /* a new choice replaces any made for later days */
+  Object.keys(st.extraFrom).forEach(k => { if (+k >= dayNum) delete st.extraFrom[k]; });
+  st.extraFrom[dayNum] = on;
+  save(); render();
+  toast(ex.name + (on ? ' added from this workout on' : ' removed from this workout on'));
+}
+function extraBtnHTML(dayNum) {
+  const ex = planExtra(); if (!ex) return '';
+  return `<button class="btn secondary" id="extraToggle">${extraOn(dayNum) ? '− Remove' : '+ Add'} ${ex.name}s</button>
+    <div class="tiny muted" style="margin:6px 0 12px;text-align:center">Optional finisher · stays ${extraOn(dayNum) ? 'on until you remove it' : 'off until you add it'}</div>`;
+}
 function ptotal() { return pdata().length; }
 function isoDate(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 /* true once any day has real recorded activity — a checked set, logged
@@ -2978,6 +3023,7 @@ function renderPrepToday() {
     html += matchedWarmupHTML(tierDay(d).exercises);
     html += `<div class="spacer"></div>`;
     for (const g of groupDayItems(prepDayItems(d))) html += groupCard(g, log);
+    html += extraBtnHTML(dayNum);
 
     const last = dayNum >= ptotal();
     const lastLabel = S.program === 'prep30' ? '🎉 Finish prep → Start Texas Method' : '🎉 Finish program!';
@@ -4297,6 +4343,7 @@ function wirePrepToday() {
 
   const timer = document.getElementById('prepTimer');
   if (timer) timer.onclick = () => startRest();
+  { const xb = document.getElementById('extraToggle'); if (xb) xb.onclick = () => toggleExtra(pstate().day); }
   view.querySelectorAll('[data-altswap]').forEach(b => b.onclick = () => toggleAlt(b.dataset.altswap, b.dataset.to || null));
   const rb = document.getElementById('rollBtn'), rs = document.getElementById('rollSel');
   if (rb) rb.onclick = () => rollDay(dayNum);

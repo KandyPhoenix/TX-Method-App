@@ -8940,7 +8940,7 @@ var EM_MOVES = (function () {
    which month, or weights.
 
    Only the post's moves are in the workout (Kandy, 2026-12-31): no warm-up
-   rows and no glute step-down, which her standing rule would otherwise add.
+   rows. Glute step-downs are an optional finisher she can switch on.
    Leg press needs a machine this app's home kit does not have, so the guide
    offers it as a gym swap. The box squat is the cards' own example.
    ===================================================================== */
@@ -9018,6 +9018,8 @@ var EM_MOVES = (function () {
     name: "2 Days 4 Gains",
     desc: "6 months · 2 full-body days a week · 6 patterns · new exercises every month",
     kneeSafe: false,
+    /* off by default; the + Add button under the workout turns it on */
+    extra: mv("syn_controlled_glute_step_down", "Controlled Glute Step Down", "bodyweight", 2, 8, "Optional finisher, not from the post · 8 per side · Glutes/Quads · low step, 3s down, light heel tap", true),
     guide: {
       blurb: "Two full-body sessions a week for 24 weeks, from the Instagram cards on strength coach Billy Holman's method. Every session covers squat, bend, push, pull, single leg and core with one exercise each. Both days of the week are the same workout. Every four weeks the exercises change and the patterns stay.",
       rotate: [
@@ -9038,7 +9040,7 @@ var EM_MOVES = (function () {
           { title: "Push and pull: this app's number", body: "The cards give no sets or reps for push and pull. 3 × 8 is this app's default, the same as the 6-Pattern Generator." }
         ] },
         { title: "The honest bits", icon: "📌", tone: "fuel", items: [
-          { title: "What this app added", body: "The six-month length, which exercise goes in which month, the starting weights and the knee options. Every move in the workout is from the post." },
+          { title: "What this app added", body: "The six-month length, which exercise goes in which month, the starting weights and the knee options. Every move in the workout is from the post, except the optional glute step-downs: tap + Add under any workout and they join the end of that one and the ones after it, until you remove them." },
           { title: "Leg press is a gym swap", body: "The cards list the leg press, which needs a machine. At a gym, you can use it in place of any month's squat, 3 × 6." },
           { title: "Not medical advice", body: "The post itself says to start light and check with your doctor first if you are new to lifting or have an injury. Stop any movement that causes sharp or joint pain." }
         ] }
