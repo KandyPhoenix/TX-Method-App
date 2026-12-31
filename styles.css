@@ -934,7 +934,9 @@ h2.section::after { content: ''; flex: 1; height: 1px; background: var(--border)
   padding: 16px; min-height: 172px; margin-bottom: 10px;
   display: flex; flex-direction: column; justify-content: flex-end;
 }
-.hero-art { position: absolute; right: 6px; top: -6px; font-size: 104px; opacity: .13; line-height: 1; pointer-events: none; }
+.hero-art { position: absolute; right: 6px; top: -6px; font-size: 104px; opacity: .22; line-height: 1; pointer-events: none;
+  /* emoji keep their own colours, so tint to the green highlighter */
+  filter: grayscale(1) sepia(1) saturate(6) hue-rotate(62deg); }
 .hero-kicker {
   font-family: var(--display); font-size: 9.5px; font-weight: 700;
   letter-spacing: 1.5px; text-transform: uppercase; color: var(--hl);
