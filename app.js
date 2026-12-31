@@ -8215,7 +8215,7 @@ function confetti() {
   const ctx = cv.getContext('2d'); ctx.scale(dpr, dpr);
   /* --text keeps one streamer readable against the page in either theme */
   const colors = [cssVar('--chart-1', '#aaff00'), cssVar('--text', '#ffffff'),
-                  cssVar('--chart-2', '#77cc00'), '#ffd400', '#ff5e5e'];
+                  cssVar('--chart-2', '#77cc00'), '#22c55e', '#ff5e5e'];
   const N = 140, parts = [];
   for (let i = 0; i < N; i++) parts.push({
     x: W / 2 + (Math.random() - .5) * 80, y: H / 3 + (Math.random() - .5) * 40,

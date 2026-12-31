@@ -9,11 +9,11 @@
    is how the first attempt at this ended up amber-primary and missed the
    purple altogether.
 
-     primary   #6366f1  indigo      accent  #f59e0b  gold
+     primary   #6366f1  indigo      accent  #f59e0b  gold (shown as green here since v211, Kandy's ask)
      secondary #ec4899  pink        success #10b981  green
      surfaces  #0f0f1a -> #2d2d44, tinted toward indigo, not neutral grey
 
-   Indigo is the accent: actionable, or live state. Gold is the highlighter and
+   Indigo is the accent: actionable, or live state. Green is the highlighter and
    means "done" — it takes the job the lime held, which keeps the two signals
    distinct while making both of them Synthesis's own colours. The category
    array supplies the chart and tier colours, so the "array of other colours"
@@ -84,20 +84,20 @@
   --chart-1: #818cf8;
   --chart-2: #8b5cf6;
   --chart-3: #ec4899;
-  --chart-4: #f59e0b;
+  --chart-4: #22c55e;
 
   /* Fingerprint tiers — must stay visibly distinct from each other */
   --tier-foundation: #6b6b7b;
   --tier-core:       #ec4899;
   --tier-advanced:   #818cf8;
-  --tier-elite:      #f59e0b;
+  --tier-elite:      #22c55e;
 
   /* --- accent + highlighter system --- */
   --blue:        #6366f1;      /* token name kept: it is the accent role */
   --blue-ink:    #818cf8;
-  --hl:          #f59e0b;      /* gold highlighter — reserved for "done" */
-  --hl-ink:      #fbbf24;
-  --on-hl:       #1a1205;
+  --hl:          #22c55e;      /* green highlighter — reserved for "done" (was gold until 2026-12-31) */
+  --hl-ink:      #4ade80;
+  --on-hl:       #05140a;
   --ink-surface: #16162a;      /* dark card / hero */
   --on-ink:      #ffffff;
   --primary:     #4f46e5;
@@ -126,7 +126,7 @@
    Synthesis ships dark only, so this is a light counterpart built from the
    same palette rather than a copy of anything: the page carries a faint
    indigo tint instead of the old cream, indigo darkens for text on white,
-   and gold — which is close to unreadable as text on a pale background —
+   and the highlighter — which is close to unreadable as text on a pale background —
    keeps its fill but writes through --hl-ink. */
 :root[data-theme="light"] {
   --bg:     #f6f6fb;
@@ -185,19 +185,19 @@
   --chart-1: #4f46e5;
   --chart-2: #7c3aed;
   --chart-3: #db2777;
-  --chart-4: #b45309;
+  --chart-4: #15803d;
 
   --tier-foundation: #9a9aab;
   --tier-core:       #db2777;
   --tier-advanced:   #4f46e5;
-  --tier-elite:      #b45309;
+  --tier-elite:      #15803d;
 
   /* --- accent + highlighter system --- */
   --blue:        #4f46e5;
   --blue-ink:    #4f46e5;
-  --hl:          #f59e0b;      /* gold fill stays; gold TEXT does not work here */
-  --hl-ink:      #8a5a00;
-  --on-hl:       #1a1205;
+  --hl:          #22c55e;      /* green fill stays; bright green TEXT does not work here */
+  --hl-ink:      #166534;
+  --on-hl:       #05140a;
   --ink-surface: #14142b;
   --on-ink:      #ffffff;
   --primary:     #4f46e5;
@@ -1176,18 +1176,18 @@ h2.section::after { content: ''; flex: 1; height: 1px; background: var(--border)
   font-size: 11.5px; line-height: 1.45; color: var(--muted);
   margin: -2px 2px 11px; max-width: 60ch;
 }
-/* Diagnostics are measurements, not programs. Their own surface and a gold
-   tag separate them at a glance. Gold TEXT needs --hl-ink: plain --hl is
+/* Diagnostics are measurements, not programs. Their own surface and a green
+   tag separate them at a glance. Green TEXT needs --hl-ink: plain --hl is
    unreadable on the light theme's cream (see the token comment at :root). */
 /* Diagnostics sit on --bg2, not the dark --ink-surface the workout tiles
    use: on the light theme that dark panel read as a black block on a card
    that is only a measurement. --bg2 follows the theme (pale in light, dark
    in dark), and because it is the SAME colour as --ink-surface in dark it
-   would leave no distinction there on its own — hence the gold wash on top,
+   would leave no distinction there on its own — hence the green wash on top,
    which tints relative to whatever is underneath and so lands the same way
-   in both. #f59e0b is --hl, which the tag also uses. */
+   in both. The rgba is --hl, which the tag also uses. */
 .proto-sec-diag .proto-art {
-  background: linear-gradient(rgba(245, 158, 11, .12), rgba(245, 158, 11, .12)), var(--bg2);
+  background: linear-gradient(rgba(34, 197, 94, .12), rgba(34, 197, 94, .12)), var(--bg2);
 }
 .proto-sec-diag .proto-tag {
   background: transparent; color: var(--hl-ink);
