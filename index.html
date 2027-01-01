@@ -8,12 +8,14 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Texas Method" />
   <title>Texas Method Trainer</title>
-  <link rel="manifest" href="manifest.json" />
-  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="manifest" href="manifest.json?v=213" />
+  <!-- icon files get a NEW NAME when they change: browsers and Windows keep the old picture under the old name -->
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/tx-green-192.png" />
+  <link rel="apple-touch-icon" href="icons/tx-green-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=212" />
+  <link rel="stylesheet" href="styles.css?v=213" />
   <script>
     /* Paint the right theme before first paint — app.js loads at end of body,
        which would otherwise flash dark at a light-theme user on every launch. */
@@ -42,7 +44,7 @@
         <div>
           <h1 id="screenTitle">Today</h1>
           <p id="screenSub" class="sub"></p>
-          <span class="version-badge">v212 · Dec 31</span>
+          <span class="version-badge">v213 · Dec 31</span>
         </div>
       </div>
       <div style="display:flex;gap:8px">
@@ -86,9 +88,9 @@
     </div>
   </div>
 
-  <script src="generator-data.js?v=212"></script>
-  <script src="plans-data.js?v=212"></script>
-  <script src="muscles.js?v=212"></script>
-  <script src="app.js?v=212"></script>
+  <script src="generator-data.js?v=213"></script>
+  <script src="plans-data.js?v=213"></script>
+  <script src="muscles.js?v=213"></script>
+  <script src="app.js?v=213"></script>
 </body>
 </html>

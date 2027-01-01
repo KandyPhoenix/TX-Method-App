@@ -1,8 +1,8 @@
-const CACHE = 'tx-method-v212';
-const ASSETS = ['./', 'index.html', 'app.js?v=212', 'generator-data.js?v=212', 'plans-data.js?v=212', 'muscles.js?v=212', 'styles.css?v=212', 'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png'];
+const CACHE = 'tx-method-v213';
+const ASSETS = ['./', 'index.html', 'app.js?v=213', 'generator-data.js?v=213', 'plans-data.js?v=213', 'muscles.js?v=213', 'styles.css?v=213', 'manifest.json?v=213', 'icons/tx-green-192.png', 'icons/tx-green-512.png'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

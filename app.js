@@ -6694,8 +6694,8 @@ function fireReminder() {
   const today = isoDate(new Date());
   if (reminderCfg().lastFired === today) return;      /* never twice in a day */
   setReminder({ lastFired: today });
-  const opts = { body: reminderBody(), icon: 'icons/icon-192.png',
-                 badge: 'icons/icon-192.png', tag: 'tx-workout-reminder' };
+  const opts = { body: reminderBody(), icon: 'icons/tx-green-192.png',
+                 badge: 'icons/tx-green-192.png', tag: 'tx-workout-reminder' };
   const direct = () => { try { new Notification('Workout time', opts); } catch (e) {} };
   /* Prefer the service worker: on a phone a worker notification survives the
      tab, a constructed one may not. But navigator.serviceWorker.ready never
